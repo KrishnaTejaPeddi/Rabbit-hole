@@ -311,6 +311,7 @@ dialog form,dialog .in{padding:22px;display:grid;gap:16px} dialog .row{justify-c
 .reading{max-width:36em;margin:0 auto;font-size:19px;line-height:1.68} .reading.t0{font-size:17px} .reading.t2{font-size:23px} .reading h1{font-size:2.3em;margin:1em 0 .5em} .reading h2{font-size:1.32em;margin:1.8em 0 .4em} .reading p{margin-bottom:.8em;color:#c6c9ce;overflow-wrap:anywhere} .reading .lede{font-size:1.16em;color:var(--ink)} .reading .small{font-size:14px;color:var(--dim);border-top:1px solid var(--line);padding-top:16px;margin-top:50px} .readbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 
 .send{margin-bottom:44px} .send .mid{margin:4px 0 14px} .send .ask{margin-bottom:12px} .send select{width:auto;min-width:180px} .examples{margin:0 0 34px} .send .examples{margin:0}
+.fixed{margin-bottom:10px;color:var(--mid)} .fixed b{color:var(--ink);font-weight:500} .pop{max-width:900px} details.pop summary{cursor:pointer;color:var(--mid)} details.pop .tags{margin-top:12px} .tags.pop .tag{min-height:32px;padding:3px 11px;font:15px var(--sans)}
 /* information panel, page notes, welcome, guide */
 #peek{position:fixed;z-index:35;top:0;right:0;width:min(440px,100vw);height:100vh;height:100dvh;overflow:auto;overscroll-behavior:contain;background:var(--bg2);border-left:1px solid var(--line2);box-shadow:-24px 0 60px rgba(0,0,0,.55);padding:0 26px 40px;visibility:hidden;transform:translateX(24px);opacity:0;transition:transform .2s var(--ease),opacity .15s}
 #peek.open{visibility:visible;transform:none;opacity:1} #peek h2:focus-visible{outline:0}
@@ -378,7 +379,7 @@ dialog form,dialog .in{padding:22px;display:grid;gap:16px} dialog .row{justify-c
 /* ---------- 1. Dataset ----------
    Real websites only. To add one: copy an entry, give it a unique id, and list related ids
    (connections work in both directions, so listing them on one side is enough). */
-const LINKS_CHECKED = '22 December 2026';
+const LINKS_CHECKED = '22 December 2026', CHECKED_WHEN = 'December 2026';
 const DISCOVERIES = [
   {
     id: "bitsavers", name: "Bitsavers",
@@ -3052,11 +3053,956 @@ const DISCOVERIES = [
     category: "Places & architecture", tags: ["places", "architecture", "photography", "personal"],
     obscurity: 69, originality: 81, interestingness: 87, rabbitHolePotential: 70,
     related: ["bldgblog", "abandonedrails", "subbrit"], verified: true
+  },
+  {
+    id: "doenetwork", name: "The Doe Network",
+    url: "https://www.doenetwork.org/",
+    description: "Volunteers trying to match missing people with unidentified ones across several countries.",
+    whyInteresting: "Searchable case files, kept by volunteers since 1999. The work is quiet and serious: someone reads two files side by side and notices that they may describe the same person.",
+    category: "Crime & mystery", tags: ["true-crime", "cold-cases", "missing-persons", "community", "data"],
+    obscurity: 58, originality: 66, interestingness: 84, rabbitHolePotential: 82,
+    related: ["charleyproject", "projectcoldcase", "defrosting"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "charleyproject", name: "The Charley Project",
+    url: "https://charleyproject.org/",
+    description: "Thousands of files on people who went missing in the United States, most of them years ago.",
+    whyInteresting: "Browse unsolved disappearances by name, year or place. It is largely the work of one writer, who also keeps a blog about the cases.",
+    category: "Crime & mystery", tags: ["true-crime", "cold-cases", "missing-persons", "personal", "archive"],
+    obscurity: 56, originality: 68, interestingness: 87, rabbitHolePotential: 86,
+    related: ["doenetwork", "projectcoldcase", "unresolved"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "projectcoldcase", name: "Project: Cold Case",
+    url: "https://projectcoldcase.org/",
+    description: "A nonprofit for the victims of unsolved murders and their families.",
+    whyInteresting: "Families can submit a case so that it is not forgotten. A useful reminder that behind every unsolved murder is someone still waiting to hear.",
+    category: "Crime & mystery", tags: ["true-crime", "cold-cases", "unsolved", "community"],
+    obscurity: 66, originality: 60, interestingness: 78, rabbitHolePotential: 72,
+    related: ["doenetwork", "defrosting", "murdermap"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "defrosting", name: "Defrosting Cold Cases",
+    url: "https://defrostingcoldcases.com/",
+    description: "One writer's site about unsolved homicides, missing people and wrongful convictions, running since 2009.",
+    whyInteresting: "Alice writes about cases that newspapers dropped long ago, and reviews books about them. A good place to start if you want unsolved cases without the drama.",
+    category: "Crime & mystery", tags: ["true-crime", "cold-cases", "unsolved", "blogs", "personal"],
+    obscurity: 76, originality: 65, interestingness: 80, rabbitHolePotential: 79,
+    related: ["projectcoldcase", "charleyproject", "historicalcrime"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "casebook", name: "Casebook: Jack the Ripper",
+    url: "https://www.casebook.org/",
+    description: "The largest public collection of material on the Jack the Ripper murders of 1888.",
+    whyInteresting: "Victims, suspects, witnesses, police papers and Victorian press reports for the most famous unsolved murder case of all. Start with the introduction, then disagree with everyone.",
+    category: "Crime & mystery", tags: ["true-crime", "unsolved", "serial-killers", "history", "victorian", "archive"],
+    obscurity: 48, originality: 68, interestingness: 86, rabbitHolePotential: 90,
+    related: ["gaslightmurder", "oldbailey", "zodiackiller"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "zodiackiller", name: "Zodiac Killer .com",
+    url: "https://zodiackiller.com/",
+    description: "Tom Voigt's long-running site on the unsolved Zodiac murders in California.",
+    whyInteresting: "Online since 1998 and still updated. Letters, suspects and evidence from a serial killer who was never identified.",
+    category: "Crime & mystery", tags: ["true-crime", "unsolved", "serial-killers", "personal"],
+    obscurity: 50, originality: 66, interestingness: 83, rabbitHolePotential: 82,
+    related: ["zodiacciphers", "casebook", "unresolved"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "zodiacciphers", name: "Zodiac Killer Ciphers",
+    url: "https://zodiackillerciphers.com/",
+    description: "A workbench for the coded messages the Zodiac Killer sent to newspapers.",
+    whyInteresting: "You can try the codes yourself with the tools on the page. One of the messages stayed unread for more than fifty years.",
+    category: "Crime & mystery", tags: ["true-crime", "unsolved", "cryptography", "puzzles", "interactive"],
+    obscurity: 74, originality: 82, interestingness: 86, rabbitHolePotential: 80,
+    related: ["zodiackiller", "elonka", "ciphermysteries"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "unresolved", name: "Unresolved",
+    url: "https://unresolved.me/",
+    description: "A podcast that tells stories with no ending: unsolved crimes, disappearances and strange events.",
+    whyInteresting: "Every episode has a written page, so you can read the case instead of listening. Good for a long evening of unsolved mysteries.",
+    category: "Crime & mystery", tags: ["true-crime", "unsolved", "mystery", "audio", "stories"],
+    obscurity: 62, originality: 64, interestingness: 82, rabbitHolePotential: 80,
+    related: ["traceevidence", "charleyproject", "dyatlov"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "traceevidence", name: "Trace Evidence",
+    url: "https://www.trace-evidence.com/",
+    description: "A true crime podcast about unsolved murders and disappearances.",
+    whyInteresting: "The host goes through the evidence and the theories one case at a time, with attention to the people left behind.",
+    category: "Crime & mystery", tags: ["true-crime", "unsolved", "missing-persons", "cold-cases", "audio"],
+    obscurity: 60, originality: 56, interestingness: 78, rabbitHolePotential: 76,
+    related: ["unresolved", "doenetwork", "defrosting"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "dyatlov", name: "Dyatlov Pass",
+    url: "https://dyatlovpass.com/",
+    description: "Everything known about nine hikers who died in the Ural mountains in 1959.",
+    whyInteresting: "Their tent was cut open from the inside. The site gathers case files, diaries, maps, photographs and every serious theory about what happened that night.",
+    category: "Crime & mystery", tags: ["unsolved", "mystery", "history", "single-subject", "archive"],
+    obscurity: 68, originality: 78, interestingness: 92, rabbitHolePotential: 93,
+    related: ["unresolved", "maryceleste", "citizensleuths"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "citizensleuths", name: "Citizen Sleuths",
+    url: "https://citizensleuths.com/",
+    description: "Scientists examining the evidence in the unsolved D.B. Cooper plane hijacking.",
+    whyInteresting: "In 1971 a man jumped out of an airliner with a ransom and was never found. This team studied the banknotes, the parachute jump and even the particles on his clip-on tie.",
+    category: "Crime & mystery", tags: ["unsolved", "true-crime", "research", "single-subject"],
+    obscurity: 80, originality: 79, interestingness: 87, rabbitHolePotential: 78,
+    related: ["dyatlov", "zodiackiller", "elonka"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "oldbailey", name: "The Proceedings of the Old Bailey",
+    url: "https://www.oldbaileyonline.org/",
+    description: "Searchable records of trials at London's central criminal court, from 1674 to 1913.",
+    whyInteresting: "Nearly two hundred thousand trials: murder, theft, fraud and everything smaller. Type in your own surname and see who turns up.",
+    category: "Crime & mystery", tags: ["true-crime", "history", "archive", "research", "victorian"],
+    obscurity: 46, originality: 76, interestingness: 88, rabbitHolePotential: 94,
+    related: ["casebook", "executedtoday", "murdermap"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "executedtoday", name: "Executed Today",
+    url: "https://www.executedtoday.com/",
+    description: "A history blog with an execution from the past for every day of the year.",
+    whyInteresting: "Rebels, murderers, innocents and kings. A grim subject treated as a way into how justice used to work.",
+    category: "Crime & mystery", tags: ["true-crime", "history", "blogs"],
+    obscurity: 63, originality: 75, interestingness: 80, rabbitHolePotential: 86,
+    related: ["oldbailey", "historicalcrime", "gaslightmurder"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "murdermap", name: "murdermap",
+    url: "https://www.murdermap.co.uk/",
+    description: "A record of every homicide in London, including the unsolved ones.",
+    whyInteresting: "Most killings get a paragraph in the news and then nothing. This keeps a page for each victim and follows the case to court.",
+    category: "Crime & mystery", tags: ["true-crime", "unsolved", "maps", "data"],
+    obscurity: 64, originality: 72, interestingness: 79, rabbitHolePotential: 74,
+    related: ["projectcoldcase", "oldbailey", "casebook"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "historicalcrime", name: "Historical Crime Detective",
+    url: "https://www.historicalcrimedetective.com/",
+    description: "True crime stories about forgotten crimes and forgotten criminals.",
+    whyInteresting: "Its motto is \"where old crime does new time\". Long, researched articles about cases that were front-page news once and then vanished.",
+    category: "Crime & mystery", tags: ["true-crime", "history", "blogs", "stories"],
+    obscurity: 81, originality: 63, interestingness: 79, rabbitHolePotential: 80,
+    related: ["gaslightmurder", "executedtoday", "defrosting"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "gaslightmurder", name: "Murder by Gaslight",
+    url: "https://www.murderbygaslight.com/",
+    description: "Notable American murders of the nineteenth century, one case at a time.",
+    whyInteresting: "Old newspaper engravings beside careful accounts of the crime, the trial and the ballads people wrote afterwards. Ideal for reading like a murder mystery, except that it happened.",
+    category: "Crime & mystery", tags: ["true-crime", "history", "victorian", "blogs"],
+    obscurity: 77, originality: 70, interestingness: 82, rabbitHolePotential: 83,
+    related: ["historicalcrime", "casebook", "strangecompany"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "crimemuseum", name: "Crime Museum: Crime Library",
+    url: "https://www.crimemuseum.org/crime-library/",
+    description: "Short, clear articles on famous crimes, criminals, cold cases and forensic science.",
+    whyInteresting: "A friendly first stop if you are new to true crime. Look up a case, a serial killer or how fingerprints work.",
+    category: "Crime & mystery", tags: ["true-crime", "serial-killers", "forensics", "reference", "education"],
+    obscurity: 44, originality: 48, interestingness: 74, rabbitHolePotential: 80,
+    related: ["oldbailey", "zodiackiller", "casebook"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "elonka", name: "Famous Unsolved Codes",
+    url: "https://elonka.com/UnsolvedCodes.html",
+    description: "Elonka Dunin's list of the most famous codes and ciphers nobody has broken.",
+    whyInteresting: "Treasure maps, a sculpture outside the CIA, letters from killers. Each has a short explanation and a trail to follow.",
+    category: "Crime & mystery", tags: ["cryptography", "unsolved", "mystery", "puzzles", "personal"],
+    obscurity: 73, originality: 80, interestingness: 88, rabbitHolePotential: 90,
+    related: ["ciphermysteries", "zodiacciphers", "voynich", "cryptomuseum"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "ciphermysteries", name: "Cipher Mysteries",
+    url: "https://ciphermysteries.com/",
+    description: "Nick Pelling's blog about uncracked historical ciphers.",
+    whyInteresting: "Careful, argumentative posts on the Voynich Manuscript, pirate treasure codes and unidentified bodies. The comments are where the other detectives live.",
+    category: "Crime & mystery", tags: ["cryptography", "unsolved", "mystery", "manuscripts", "blogs"],
+    obscurity: 79, originality: 77, interestingness: 83, rabbitHolePotential: 89,
+    related: ["elonka", "voynich", "zodiacciphers"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "maryceleste", name: "The Mary Celeste",
+    url: "http://www.maryceleste.net/",
+    description: "Facts, not fiction, about the ship found sailing with nobody on board.",
+    whyInteresting: "In 1872 she was found at sea in good order and without her crew. This site spends its energy removing the myths, which leaves a better mystery.",
+    category: "Crime & mystery", tags: ["unsolved", "mystery", "ships", "history", "single-subject"],
+    obscurity: 85, originality: 72, interestingness: 82, rabbitHolePotential: 71,
+    related: ["dyatlov", "wrecksite", "strangecompany"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "strangecompany", name: "Strange Company",
+    url: "https://strangeco.blogspot.com/",
+    description: "A walk on the weird side of history: odd deaths, disappearances, hauntings and hoaxes.",
+    whyInteresting: "Mostly drawn from old newspapers and court records. The weekly link round-up alone can use up an evening.",
+    category: "Crime & mystery", tags: ["mystery", "history", "true-crime", "ghosts", "blogs", "personal"],
+    obscurity: 82, originality: 79, interestingness: 86, rabbitHolePotential: 91,
+    related: ["gaslightmurder", "maryceleste", "futility", "damninteresting"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "toynbee", name: "Toynbee Idea",
+    url: "https://toynbeeidea.com/",
+    description: "The story of strange tiles found stuck to city streets, all carrying nearly the same message.",
+    whyInteresting: "They began appearing in the 1980s and mention resurrecting the dead on Jupiter. The site collects sightings and explains the theories.",
+    category: "Crime & mystery", tags: ["mystery", "unsolved", "places", "outsider"],
+    obscurity: 80, originality: 86, interestingness: 83, rabbitHolePotential: 66,
+    related: ["strangecompany", "elonka", "scoutingny"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "mikegrost", name: "A Guide to Classic Mystery and Detection",
+    url: "http://mikegrost.com/classics.htm",
+    description: "One reader's enormous guide to classic murder mystery novels and detective stories.",
+    whyInteresting: "If you have finished Agatha Christie and want to know who to read next, the answer is somewhere on this very plain page.",
+    category: "Crime & mystery", tags: ["detective-fiction", "books", "personal", "reference"],
+    obscurity: 83, originality: 60, interestingness: 74, rabbitHolePotential: 85,
+    related: ["gadetection", "mysteryfile", "sherlockian"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "gadetection", name: "Golden Age of Detection Wiki",
+    url: "http://gadetection.pbworks.com/",
+    description: "A wiki about the murder mysteries of the golden age: locked rooms, country houses and clever clues.",
+    whyInteresting: "Hundreds of forgotten detective writers have a page here, each with a list of books and often reviews.",
+    category: "Crime & mystery", tags: ["detective-fiction", "books", "wiki", "community"],
+    obscurity: 81, originality: 58, interestingness: 75, rabbitHolePotential: 84,
+    related: ["mikegrost", "mysteryfile", "gaslightlit"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "mysteryfile", name: "Mystery*File",
+    url: "https://mysteryfile.com/blog/",
+    description: "Reviews of old crime novels, detective films and forgotten television mysteries.",
+    whyInteresting: "Written by people who have read everything and still get excited about a paperback from 1953.",
+    category: "Crime & mystery", tags: ["detective-fiction", "books", "film", "blogs"],
+    obscurity: 78, originality: 57, interestingness: 75, rabbitHolePotential: 82,
+    related: ["mikegrost", "gadetection", "crimereads"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "sherlockian", name: "Sherlockian.net",
+    url: "https://sherlockian.net/",
+    description: "A curated directory for everything about Sherlock Holmes.",
+    whyInteresting: "The stories themselves, the societies, the scholarship and the arguments about where Watson was wounded.",
+    category: "Crime & mystery", tags: ["detective-fiction", "books", "victorian", "community"],
+    obscurity: 59, originality: 56, interestingness: 76, rabbitHolePotential: 84,
+    related: ["gaslightlit", "mikegrost", "casebook"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "gaslightlit", name: "Gaslight",
+    url: "https://gaslight.mtroyal.ca/",
+    description: "Free old mystery, adventure and ghost stories, collected by a 1990s reading group.",
+    whyInteresting: "The page has hardly changed since 1999. Choose a story by year and read it as people once did, by poor light.",
+    category: "Crime & mystery", tags: ["detective-fiction", "ghosts", "stories", "books", "victorian", "archive"],
+    obscurity: 86, originality: 62, interestingness: 78, rabbitHolePotential: 83,
+    related: ["sherlockian", "castleofspirits", "standardebooks"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "crimereads", name: "CrimeReads",
+    url: "https://crimereads.com/",
+    description: "Essays, interviews and reading lists about crime, mystery and thrillers, both real and invented.",
+    whyInteresting: "Good for finding your next murder mystery to read, or for a long article about a true one.",
+    category: "Crime & mystery", tags: ["detective-fiction", "true-crime", "books", "essays", "film"],
+    obscurity: 38, originality: 54, interestingness: 77, rabbitHolePotential: 78,
+    related: ["mysteryfile", "historicalcrime", "mikegrost"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "shadowlands", name: "The Shadowlands",
+    url: "http://www.theshadowlands.net/",
+    description: "A very old website about ghosts, UFOs, Bigfoot, sea serpents and other mysteries.",
+    whyInteresting: "Online for almost thirty years and still collecting stories from visitors. It feels like a library in a haunted house.",
+    category: "Crime & mystery", tags: ["paranormal", "ghosts", "ufo", "cryptids", "mystery", "classic"],
+    obscurity: 60, originality: 70, interestingness: 78, rabbitHolePotential: 84,
+    related: ["hauntedplaces", "paranormaldb", "castleofspirits"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "hauntedplaces", name: "Haunted Places",
+    url: "https://www.hauntedplaces.org/",
+    description: "More than 7,000 places said to be haunted, with maps and first-hand accounts.",
+    whyInteresting: "Look up your own town first. Everybody does.",
+    category: "Crime & mystery", tags: ["paranormal", "ghosts", "places", "maps", "community"],
+    obscurity: 42, originality: 58, interestingness: 79, rabbitHolePotential: 80,
+    related: ["shadowlands", "paranormaldb", "atlasobscura"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "paranormaldb", name: "The Paranormal Database",
+    url: "https://www.paranormaldatabase.com/",
+    description: "Ghosts, folklore and strange creatures of Britain and beyond, filed by place and type.",
+    whyInteresting: "It treats a phantom coach the way a museum treats a coin: date, location, notes. Browse the calendar to see what is due to appear tonight.",
+    category: "Crime & mystery", tags: ["paranormal", "ghosts", "folklore", "cryptids", "places", "data"],
+    obscurity: 67, originality: 69, interestingness: 82, rabbitHolePotential: 88,
+    related: ["mysteriousbritain", "hauntedplaces", "shadowlands"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "mysteriousbritain", name: "Mysterious Britain & Ireland",
+    url: "https://www.mysteriousbritain.co.uk/",
+    description: "A gazetteer of folklore, legends and hauntings around Britain and Ireland.",
+    whyInteresting: "Black dogs, standing stones and bottomless pools, each tied to a real place you could visit.",
+    category: "Crime & mystery", tags: ["folklore", "ghosts", "paranormal", "myths", "places"],
+    obscurity: 65, originality: 61, interestingness: 77, rabbitHolePotential: 82,
+    related: ["paranormaldb", "castlewales", "sacredtexts"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "castleofspirits", name: "Castle of Spirits",
+    url: "https://www.castleofspirits.com/",
+    description: "Thousands of ghost stories sent in by the people who say they happened.",
+    whyInteresting: "Collecting since 1997. Whether you believe them or not, the plain ones are the scariest.",
+    category: "Crime & mystery", tags: ["ghosts", "paranormal", "stories", "scary", "community"],
+    obscurity: 55, originality: 57, interestingness: 76, rabbitHolePotential: 75,
+    related: ["creepypasta", "shadowlands", "gaslightlit"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "creepypasta", name: "Creepypasta",
+    url: "https://www.creepypasta.com/",
+    description: "Horror stories written to be passed around online, from Slenderman to Candle Cove.",
+    whyInteresting: "This is where the internet's own campfire stories live. All fiction, best read with the lights on.",
+    category: "Crime & mystery", tags: ["scary", "stories", "fiction", "unsettling", "community"],
+    obscurity: 25, originality: 64, interestingness: 78, rabbitHolePotential: 84,
+    related: ["scpwiki", "castleofspirits", "moria"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "bfro", name: "Bigfoot Field Researchers Organization",
+    url: "https://www.bfro.net/",
+    description: "A database of reported Bigfoot sightings, sorted by state and county.",
+    whyInteresting: "Every report is written up as seriously as a weather record. Read the ones nearest to where you live.",
+    category: "Crime & mystery", tags: ["cryptids", "mystery", "data", "community", "nature"],
+    obscurity: 45, originality: 71, interestingness: 76, rabbitHolePotential: 74,
+    related: ["lochness", "shadowlands", "skepdic"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "lochness", name: "Loch Ness Monster Sightings Register",
+    url: "http://www.lochnesssightings.com/",
+    description: "The official register of every recorded sighting of the Loch Ness Monster.",
+    whyInteresting: "More than 1,100 entries, with a form in case you see it yourself. One person keeps the list.",
+    category: "Crime & mystery", tags: ["cryptids", "mystery", "single-subject", "data"],
+    obscurity: 71, originality: 75, interestingness: 78, rabbitHolePotential: 58,
+    related: ["bfro", "paranormaldb", "mysteriousbritain"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "skepdic", name: "The Skeptic's Dictionary",
+    url: "https://skepdic.com/",
+    description: "An encyclopedia of strange beliefs, conspiracies, frauds and miracles, with the case against each one.",
+    whyInteresting: "Robert T. Carroll's lifelong project. Look up something you secretly believe and see how it holds up.",
+    category: "Crime & mystery", tags: ["paranormal", "hoaxes", "ufo", "conspiracies", "reference", "personal"],
+    obscurity: 53, originality: 62, interestingness: 80, rabbitHolePotential: 90,
+    related: ["hoaxes", "bfro", "shadowlands"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "damninteresting", name: "Damn Interesting",
+    url: "https://www.damninteresting.com/",
+    description: "Obscure true stories from history, science and psychology, told very well.",
+    whyInteresting: "Independent since 2005. Each article begins somewhere ordinary and ends somewhere you did not expect.",
+    category: "History & myth", tags: ["history", "stories", "essays", "independent", "mystery"],
+    obscurity: 45, originality: 68, interestingness: 91, rabbitHolePotential: 84,
+    related: ["futility", "strangecompany", "memorypalace"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "theoi", name: "Theoi: Greek Mythology",
+    url: "https://www.theoi.com/",
+    description: "A free reference guide to the gods, spirits and monsters of Greek mythology.",
+    whyInteresting: "Each figure comes with what ancient writers actually said about it, and pictures from old vases. Start with the monsters.",
+    category: "History & myth", tags: ["myths", "ancient-history", "reference", "books"],
+    obscurity: 43, originality: 61, interestingness: 84, rabbitHolePotential: 95,
+    related: ["sacredtexts", "ancientegypt", "sourcebooks"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "sacredtexts", name: "Internet Sacred Text Archive",
+    url: "https://sacred-texts.com/",
+    description: "A vast free library of religious texts, myths, legends and folklore from around the world.",
+    whyInteresting: "Fairy tales, scriptures, grimoires and lost continents share the same shelves. It has been giving old books away since 1999.",
+    category: "History & myth", tags: ["myths", "folklore", "religion", "books", "archive"],
+    obscurity: 41, originality: 66, interestingness: 83, rabbitHolePotential: 97,
+    related: ["theoi", "mysteriousbritain", "ancientegypt"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "ancientegypt", name: "Ancient Egypt Online",
+    url: "https://ancientegyptonline.co.uk/",
+    description: "Gods, pharaohs, pyramids and hieroglyphs explained clearly.",
+    whyInteresting: "An easy way into ancient Egypt. You can learn enough hieroglyphs in ten minutes to write your name.",
+    category: "History & myth", tags: ["ancient-history", "myths", "education", "archaeology"],
+    obscurity: 52, originality: 53, interestingness: 77, rabbitHolePotential: 81,
+    related: ["theoi", "sourcebooks", "eyewitness"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "sourcebooks", name: "Internet History Sourcebooks",
+    url: "https://sourcebooks.fordham.edu/",
+    description: "Original documents from every period of history, collected for students and free to read.",
+    whyInteresting: "Instead of reading about the past, read what people in it wrote down: laws, letters, complaints.",
+    category: "History & myth", tags: ["ancient-history", "medieval", "history", "archive", "education"],
+    obscurity: 56, originality: 55, interestingness: 75, rabbitHolePotential: 93,
+    related: ["eyewitness", "medievalists", "theoi"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "medievalists", name: "Medievalists.net",
+    url: "https://www.medievalists.net/",
+    description: "News and articles about the Middle Ages.",
+    whyInteresting: "Knights, plague, monks and very odd medieval advice. It takes the period seriously without being dull about it.",
+    category: "History & myth", tags: ["medieval", "history", "books", "essays"],
+    obscurity: 40, originality: 52, interestingness: 78, rabbitHolePotential: 80,
+    related: ["castlewales", "medievalcookery", "sourcebooks"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "castlewales", name: "The Castles of Wales",
+    url: "https://www.castlewales.com/",
+    description: "Photographs, plans and history of the castles of Wales, online for thirty years.",
+    whyInteresting: "Hundreds of castles, including ruins that are now only a bump in a field. Someone went and photographed the bump.",
+    category: "History & myth", tags: ["medieval", "castles", "places", "photography", "personal"],
+    obscurity: 69, originality: 56, interestingness: 76, rabbitHolePotential: 77,
+    related: ["medievalists", "mysteriousbritain", "subbrit"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "eyewitness", name: "EyeWitness to History",
+    url: "http://www.eyewitnesstohistory.com/",
+    description: "History told by the people who were there.",
+    whyInteresting: "Short first-hand accounts, from the burning of Rome to the First World War trenches. Each takes a few minutes and stays longer.",
+    category: "History & myth", tags: ["history", "war", "stories", "education"],
+    obscurity: 47, originality: 57, interestingness: 84, rabbitHolePotential: 86,
+    related: ["sourcebooks", "ww2today", "memorypalace"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "uboat", name: "uboat.net",
+    url: "https://uboat.net/",
+    description: "More than 30,000 pages on the U-boat wars of 1914 to 1918 and 1939 to 1945.",
+    whyInteresting: "Every submarine, every commander, every ship they hit. It follows single crews from launch to loss.",
+    category: "History & myth", tags: ["war", "ships", "history", "data", "reference"],
+    obscurity: 49, originality: 59, interestingness: 79, rabbitHolePotential: 88,
+    related: ["wrecksite", "ww2today", "cryptomuseum"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "ww2today", name: "World War II Today",
+    url: "https://www.ww2today.com/",
+    description: "The Second World War, day by day, in the words of people who lived it.",
+    whyInteresting: "A daily chronicle built from diaries, reports and photographs. Read what happened on today's date.",
+    category: "History & myth", tags: ["war", "history", "blogs"],
+    obscurity: 51, originality: 54, interestingness: 76, rabbitHolePotential: 75,
+    related: ["eyewitness", "uboat", "nukemap"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "wrecksite", name: "Wrecksite",
+    url: "https://wrecksite.eu/",
+    description: "A huge database of shipwrecks around the world.",
+    whyInteresting: "Search by ship, place or date and find out what is lying on the sea floor near you.",
+    category: "History & myth", tags: ["ships", "data", "maps", "history"],
+    obscurity: 61, originality: 60, interestingness: 77, rabbitHolePotential: 85,
+    related: ["uboat", "maryceleste", "piratesurgeon"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "piratesurgeon", name: "The Pirate Surgeon's Journal",
+    url: "https://www.piratesurgeon.com/",
+    description: "What a ship's surgeon did in the golden age of piracy, researched by a re-enactor.",
+    whyInteresting: "Real seventeenth-century medicine, tools and food at sea, beside notes from pirate festivals. Not for anyone about to have dinner.",
+    category: "History & myth", tags: ["pirates", "history", "medicine", "ships", "personal"],
+    obscurity: 84, originality: 81, interestingness: 82, rabbitHolePotential: 82,
+    related: ["wrecksite", "medievalcookery", "orderofdeath"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "orderofdeath", name: "The Order of the Good Death",
+    url: "https://www.orderofthegooddeath.com/",
+    description: "A group that wants people to talk about death honestly.",
+    whyInteresting: "Articles about funerals, burial customs and what happens to a body, written to make the subject less frightening.",
+    category: "Oddly specific", tags: ["death", "history", "essays", "community"],
+    obscurity: 46, originality: 69, interestingness: 76, rabbitHolePotential: 70,
+    related: ["executedtoday", "piratesurgeon", "wellerstein"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "xkcdwhatif", name: "What If?",
+    url: "https://what-if.xkcd.com/",
+    description: "Serious scientific answers to absurd questions, with stick figures.",
+    whyInteresting: "What if you threw a baseball at nearly the speed of light? The answer is careful, correct and ends badly for the stadium.",
+    category: "Science", tags: ["humour", "physics", "experiments", "visual"],
+    obscurity: 20, originality: 83, interestingness: 94, rabbitHolePotential: 83,
+    related: ["improbable", "howeverything", "scaleofuniverse"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "howeverything", name: "How Everything Works",
+    url: "https://howeverythingworks.org/",
+    description: "A physics professor answers questions about everyday things.",
+    whyInteresting: "Why does plastic shrink in the microwave? Lou Bloomfield explains it properly, with no special words needed.",
+    category: "Science", tags: ["physics", "education", "how-things-work", "personal"],
+    obscurity: 62, originality: 59, interestingness: 76, rabbitHolePotential: 76,
+    related: ["carworks", "hyperphysics", "xkcdwhatif"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "engineerguy", name: "engineerguy",
+    url: "https://engineerguy.com/",
+    description: "Short, clear videos on how ordinary objects are engineered.",
+    whyInteresting: "Bill Hammack spends a few minutes on a drinks can or a light bulb and you never look at it the same way again.",
+    category: "Science", tags: ["education", "how-things-work", "video", "design"],
+    obscurity: 50, originality: 64, interestingness: 83, rabbitHolePotential: 67,
+    related: ["howeverything", "carworks", "ciechanowski"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "carworks", name: "How a Car Works",
+    url: "https://www.howacarworks.com/",
+    description: "Illustrated guides to every part of a car, for people who know nothing about cars.",
+    whyInteresting: "The cutaway drawings are lovely, and the explanations begin at the beginning.",
+    category: "Science", tags: ["cars", "how-things-work", "mechanical", "education"],
+    obscurity: 39, originality: 50, interestingness: 74, rabbitHolePotential: 71,
+    related: ["engineerguy", "oldcarbrochures", "howeverything"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "mindhacks", name: "Mind Hacks",
+    url: "https://mindhacks.com/",
+    description: "Neuroscience and psychology explained through illusions, odd conditions and strange findings.",
+    whyInteresting: "Small demonstrations of how your own brain is fooling you, with years of archives to explore.",
+    category: "Science", tags: ["psychology", "research", "blogs"],
+    obscurity: 54, originality: 57, interestingness: 77, rabbitHolePotential: 78,
+    related: ["dreambank", "openpsychometrics", "xkcdwhatif"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "openpsychometrics", name: "Open Psychometrics",
+    url: "https://openpsychometrics.org/",
+    description: "A collection of personality tests you can take for free, with proper explanations.",
+    whyInteresting: "Real tests with real sources, plus one that tells you which fictional character you resemble.",
+    category: "Science", tags: ["psychology", "quiz", "interactive", "data"],
+    obscurity: 37, originality: 66, interestingness: 78, rabbitHolePotential: 68,
+    related: ["mindhacks", "dreambank", "pudding"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "dreambank", name: "DreamBank",
+    url: "https://www.dreambank.net/",
+    description: "More than 20,000 dreams, written down and searchable.",
+    whyInteresting: "Type in a word, such as teeth or flying, and read what strangers dreamed about it. Strangely intimate.",
+    category: "Science", tags: ["dreams", "psychology", "data", "research", "archive"],
+    obscurity: 75, originality: 87, interestingness: 85, rabbitHolePotential: 79,
+    related: ["mindhacks", "openpsychometrics", "orderofdeath"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "pixelspace", name: "If the Moon Were Only 1 Pixel",
+    url: "https://joshworth.com/dev/pixelspace/pixelspace_solarsystem.html",
+    description: "A map of the solar system at true scale, which means it is nearly all empty.",
+    whyInteresting: "Scroll sideways from the Sun. Between planets there is nothing, for a very long time, and that is the point.",
+    category: "Science", tags: ["space", "astronomy", "visual", "interactive"],
+    obscurity: 40, originality: 91, interestingness: 92, rabbitHolePotential: 58,
+    related: ["scaleofuniverse", "nineplanets", "apollo11"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "scaleofuniverse", name: "The Scale of the Universe",
+    url: "https://htwins.net/scale2/",
+    description: "Zoom from the smallest thing there is to the largest, one object at a time.",
+    whyInteresting: "Made by Cary Huang. Drag the bar and pass an atom, a person and a galaxy on the way.",
+    category: "Science", tags: ["space", "astronomy", "visual", "interactive", "education"],
+    obscurity: 33, originality: 88, interestingness: 92, rabbitHolePotential: 70,
+    related: ["pixelspace", "stars100k", "xkcdwhatif"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "nineplanets", name: "The Nine Planets",
+    url: "https://nineplanets.org/",
+    description: "An easy tour of the Sun, the planets and their moons.",
+    whyInteresting: "One of the oldest guides to the solar system on the web. It kept its name after Pluto was demoted.",
+    category: "Science", tags: ["space", "astronomy", "education", "reference"],
+    obscurity: 36, originality: 49, interestingness: 74, rabbitHolePotential: 78,
+    related: ["pixelspace", "stellarium", "astronautix"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "stars100k", name: "100,000 Stars",
+    url: "https://stars.chromeexperiments.com/",
+    description: "Fly through the stars nearest to us in three dimensions.",
+    whyInteresting: "Start at the Sun and pull back. Turn the sound on.",
+    category: "Science", tags: ["space", "astronomy", "visual", "interactive"],
+    obscurity: 35, originality: 84, interestingness: 87, rabbitHolePotential: 57,
+    related: ["scaleofuniverse", "stellarium", "earth"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "stellarium", name: "Stellarium Web",
+    url: "https://stellarium-web.org/",
+    description: "The night sky above you right now, in a browser.",
+    whyInteresting: "Point at a light and it tells you which star or planet it is. Works for any place and any time.",
+    category: "Science", tags: ["space", "astronomy", "maps", "utility"],
+    obscurity: 38, originality: 72, interestingness: 85, rabbitHolePotential: 72,
+    related: ["nineplanets", "stars100k", "satmap"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "heavensabove", name: "Heavens-Above",
+    url: "https://www.heavens-above.com/",
+    description: "Tells you when satellites and the space station will pass over your house.",
+    whyInteresting: "Set your location, go outside at the given minute, and look up.",
+    category: "Science", tags: ["space", "astronomy", "utility", "data"],
+    obscurity: 49, originality: 62, interestingness: 77, rabbitHolePotential: 70,
+    related: ["stellarium", "satmap", "nineplanets"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "prehistoric", name: "Prehistoric Wildlife",
+    url: "https://www.prehistoric-wildlife.com/",
+    description: "A guide to more than 3,200 dinosaurs and other extinct creatures.",
+    whyInteresting: "Go past the famous ones. There were swimming sloths and pigs the size of cows.",
+    category: "Nature & animals", tags: ["dinosaurs", "animals", "reference", "nature"],
+    obscurity: 59, originality: 55, interestingness: 77, rabbitHolePotential: 84,
+    related: ["dinosaurpictures", "tetzoo", "onezoom"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "dinosaurpictures", name: "Dinosaur Pictures",
+    url: "https://dinosaurpictures.org/",
+    description: "A dinosaur database with a globe that shows where your town was millions of years ago.",
+    whyInteresting: "Choose an age and watch the continents move back. Then find out who was living in your street.",
+    category: "Nature & animals", tags: ["dinosaurs", "animals", "maps", "images", "education"],
+    obscurity: 48, originality: 67, interestingness: 80, rabbitHolePotential: 73,
+    related: ["prehistoric", "onezoom", "earth"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "tetzoo", name: "Tetrapod Zoology",
+    url: "https://tetzoo.com/",
+    description: "Darren Naish on living, extinct and imaginary animals.",
+    whyInteresting: "A zoologist who writes as happily about small rodents as about sea monsters. The archive goes back many years.",
+    category: "Nature & animals", tags: ["animals", "dinosaurs", "cryptids", "blogs", "personal", "research"],
+    obscurity: 70, originality: 68, interestingness: 84, rabbitHolePotential: 89,
+    related: ["prehistoric", "bfro", "onezoom"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "onezoom", name: "OneZoom Tree of Life",
+    url: "https://www.onezoom.org/",
+    description: "All known life on Earth as one enormous tree that you can zoom into.",
+    whyInteresting: "Every leaf is a species. Start at yourself and work back to mushrooms.",
+    category: "Nature & animals", tags: ["animals", "nature", "visual", "interactive", "data"],
+    obscurity: 57, originality: 86, interestingness: 90, rabbitHolePotential: 82,
+    related: ["tetzoo", "dinosaurpictures", "scaleofuniverse"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "whatsthatbug", name: "What's That Bug?",
+    url: "https://www.whatsthatbug.com/",
+    description: "Send in a photo of an insect and find out what it is.",
+    whyInteresting: "Years of worried questions and kind answers. Most of the monsters turn out to be harmless.",
+    category: "Nature & animals", tags: ["insects", "animals", "nature", "community"],
+    obscurity: 43, originality: 63, interestingness: 77, rabbitHolePotential: 79,
+    related: ["seaslug", "tetzoo", "cloudapp"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "seaslug", name: "The Sea Slug Forum",
+    url: "http://www.seaslugforum.net/",
+    description: "A museum forum about sea slugs, some of the most colourful animals alive.",
+    whyInteresting: "They look like sweets, flames and small spaceships. A patient expert answered questions about them for years.",
+    category: "Nature & animals", tags: ["ocean", "animals", "nature", "single-subject", "community", "photography"],
+    obscurity: 83, originality: 74, interestingness: 81, rabbitHolePotential: 76,
+    related: ["whatsthatbug", "onezoom", "lighthouse"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "messybeast", name: "Messybeast",
+    url: "http://messybeast.com/",
+    description: "Everything about cats: history, genetics, strange breeds, stories and poems.",
+    whyInteresting: "Hundreds of plain pages by one person who has looked into every question about cats, including the ones with wings.",
+    category: "Nature & animals", tags: ["cats", "animals", "history", "personal"],
+    obscurity: 76, originality: 65, interestingness: 77, rabbitHolePotential: 87,
+    related: ["procatinator", "catbounce", "whatsthatbug"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "procatinator", name: "Procatinator",
+    url: "https://procatinator.com/",
+    description: "One cat, one song, chosen at random.",
+    whyInteresting: "A moving picture of a cat, matched with music far better than it should be. Press next until it is late.",
+    category: "Nature & animals", tags: ["cats", "humour", "random", "music", "relaxing"],
+    obscurity: 34, originality: 78, interestingness: 79, rabbitHolePotential: 40,
+    related: ["catbounce", "messybeast", "uselessweb"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "catbounce", name: "Cat Bounce",
+    url: "https://cat-bounce.com/",
+    description: "Cats fall down the screen and you can throw them.",
+    whyInteresting: "They bounce. There is a button for more cats. Nothing else happens, and it is enough.",
+    category: "Nature & animals", tags: ["cats", "humour", "interactive", "relaxing"],
+    obscurity: 32, originality: 77, interestingness: 76, rabbitHolePotential: 30,
+    related: ["procatinator", "uselessweb", "koalas"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "volcanolive", name: "Volcano Live",
+    url: "https://volcanolive.com/",
+    description: "A volcanologist's guide to the world's volcanoes, with field reports and photographs.",
+    whyInteresting: "John Seach has been climbing them for decades and keeps a page for more than 1,900.",
+    category: "Nature & animals", tags: ["volcanoes", "nature", "photography", "personal", "live"],
+    obscurity: 72, originality: 58, interestingness: 78, rabbitHolePotential: 76,
+    related: ["lightningmaps", "volcanodiscovery", "earth"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "volcanodiscovery", name: "VolcanoDiscovery",
+    url: "https://www.volcanodiscovery.com/home.html",
+    description: "Which volcanoes are erupting and where the ground is shaking, updated daily.",
+    whyInteresting: "Check it once and you will discover that something is always erupting somewhere.",
+    category: "Nature & animals", tags: ["volcanoes", "nature", "live", "maps", "data"],
+    obscurity: 45, originality: 51, interestingness: 77, rabbitHolePotential: 77,
+    related: ["volcanolive", "lightningmaps", "earth"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "lightningmaps", name: "LightningMaps",
+    url: "https://www.lightningmaps.org/",
+    description: "Lightning strikes around the world, shown as they happen.",
+    whyInteresting: "A circle spreads from each flash at the speed of sound, so you can watch the thunder arrive. Run by volunteers with home-made receivers.",
+    category: "Nature & animals", tags: ["weather", "storms", "live", "maps", "community"],
+    obscurity: 47, originality: 74, interestingness: 85, rabbitHolePotential: 60,
+    related: ["blitzortung", "volcanodiscovery", "earth"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "robsplants", name: "Rob's Plants",
+    url: "https://www.robsplants.com/",
+    description: "A home gardener's notes on hundreds of plants grown from seed.",
+    whyInteresting: "Honest reports on what lived, what died and what took over the garden.",
+    category: "Nature & animals", tags: ["plants", "nature", "gardening", "personal"],
+    obscurity: 78, originality: 48, interestingness: 68, rabbitHolePotential: 72,
+    related: ["botanical", "whatsthatbug", "cloudapp"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "botanical", name: "A Modern Herbal",
+    url: "https://botanical.com/",
+    description: "Maud Grieve's 1931 book of plants and their old uses, free to read online.",
+    whyInteresting: "Folklore, recipes and poisons, plant by plant. A historical document, not medical advice.",
+    category: "Nature & animals", tags: ["plants", "nature", "medicine", "books", "history"],
+    obscurity: 57, originality: 54, interestingness: 75, rabbitHolePotential: 85,
+    related: ["robsplants", "foodtimeline", "piratesurgeon"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "foodtimeline", name: "The Food Timeline",
+    url: "https://www.foodtimeline.org/",
+    description: "The history of food, from water and salt to modern snacks, on one long timeline.",
+    whyInteresting: "Find out who invented crisps, what Romans fed their army and what people ate the year you were born.",
+    category: "History & myth", tags: ["food", "recipes", "history", "reference"],
+    obscurity: 51, originality: 71, interestingness: 85, rabbitHolePotential: 92,
+    related: ["rarecooking", "medievalcookery", "snacks"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "rarecooking", name: "Cooking in the Archives",
+    url: "https://rarecooking.com/",
+    description: "Recipes from handwritten books of the 1500s to 1800s, cooked in a modern kitchen.",
+    whyInteresting: "Each post shows the old handwriting, then the cook's attempt, then whether it was worth eating.",
+    category: "History & myth", tags: ["food", "recipes", "history", "manuscripts", "blogs"],
+    obscurity: 74, originality: 77, interestingness: 83, rabbitHolePotential: 78,
+    related: ["medievalcookery", "foodtimeline", "publicdomain"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "medievalcookery", name: "Medieval Cookery",
+    url: "https://medievalcookery.com/",
+    description: "Medieval recipes you can actually make, with the originals beside them.",
+    whyInteresting: "Search old cookbooks by ingredient. More cinnamon than you expect, and no potatoes at all.",
+    category: "History & myth", tags: ["food", "recipes", "medieval", "personal", "data"],
+    obscurity: 71, originality: 67, interestingness: 77, rabbitHolePotential: 79,
+    related: ["rarecooking", "foodtimeline", "medievalists"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "basedcooking", name: "Based Cooking",
+    url: "https://based.cooking/",
+    description: "Simple recipes with no adverts, pop-ups or life stories.",
+    whyInteresting: "Every page is just the ingredients and the steps. It loads before you can blink.",
+    category: "Oddly specific", tags: ["food", "recipes", "community", "open-source"],
+    obscurity: 52, originality: 63, interestingness: 72, rabbitHolePotential: 60,
+    related: ["foodtimeline", "rarecooking", "onemb"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "regrettablefood", name: "The Gallery of Regrettable Food",
+    url: "http://www.lileks.com/institute/gallery/",
+    description: "Terrible food photographs from old cookbooks, with merciless captions.",
+    whyInteresting: "James Lileks collected the grey meats and trembling jellies of the 1940s to 1960s. Very funny and faintly alarming.",
+    category: "Oddly specific", tags: ["food", "humour", "retro", "gallery", "personal"],
+    obscurity: 50, originality: 82, interestingness: 88, rabbitHolePotential: 81,
+    related: ["snacks", "foodtimeline", "cari"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "rainymood", name: "Rainy Mood",
+    url: "https://rainymood.com/",
+    description: "The sound of rain, for as long as you like.",
+    whyInteresting: "Press play and carry on with something else. Good for sleeping, reading or pretending to be indoors.",
+    category: "Sound & radio", tags: ["relaxing", "ambient", "audio", "nature"],
+    obscurity: 15, originality: 60, interestingness: 76, rabbitHolePotential: 25,
+    related: ["softmurmur", "mynoise", "windowswap"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "softmurmur", name: "A Soft Murmur",
+    url: "https://asoftmurmur.com/",
+    description: "Mix rain, waves, wind, fire and a coffee shop until the noise suits you.",
+    whyInteresting: "A handful of sliders and nothing to learn.",
+    category: "Sound & radio", tags: ["relaxing", "ambient", "audio", "utility"],
+    obscurity: 27, originality: 62, interestingness: 77, rabbitHolePotential: 28,
+    related: ["rainymood", "mynoise", "generativefm"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "virtualvacation", name: "Virtual Vacation",
+    url: "https://virtualvacation.us/",
+    description: "Walk, drive or fly through cities around the world, or guess where you are.",
+    whyInteresting: "Real footage with real street noise. A cheap holiday that starts immediately.",
+    category: "Places & architecture", tags: ["travel", "video", "places", "random", "games"],
+    obscurity: 30, originality: 72, interestingness: 82, rabbitHolePotential: 66,
+    related: ["windowswap", "mapcrunch", "atlasobscura"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "atlasobscura", name: "Atlas Obscura",
+    url: "https://www.atlasobscura.com/",
+    description: "A guide to the world's strangest places, written by people who went.",
+    whyInteresting: "The famous one on this list, and it earns it. Search your own area and find something odd you never knew was there.",
+    category: "Places & architecture", tags: ["travel", "places", "maps", "stories", "community"],
+    obscurity: 10, originality: 66, interestingness: 90, rabbitHolePotential: 97,
+    related: ["hauntedplaces", "virtualvacation", "scoutingny"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "seat61", name: "The Man in Seat 61",
+    url: "https://www.seat61.com/",
+    description: "How to go almost anywhere in the world by train, explained by one man.",
+    whyInteresting: "Mark Smith tells you which side of the train to sit on. Even if you never go, it reads like an adventure.",
+    category: "Places & architecture", tags: ["travel", "trains", "railways", "personal", "reference"],
+    obscurity: 28, originality: 64, interestingness: 82, rabbitHolePotential: 81,
+    related: ["transitmaps", "abandonedrails", "atlasobscura"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "transitmaps", name: "Transit Maps",
+    url: "https://transitmap.net/",
+    description: "Metro and railway maps from around the world, reviewed as pieces of design.",
+    whyInteresting: "Someone looks closely at the thing everybody else only glances at while running for a train.",
+    category: "Places & architecture", tags: ["trains", "railways", "maps", "design"],
+    obscurity: 53, originality: 61, interestingness: 77, rabbitHolePotential: 69,
+    related: ["seat61", "submarinecables", "fontsinuse"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "imcdb", name: "Internet Movie Cars Database",
+    url: "https://www.imcdb.org/",
+    description: "Every car, truck and motorbike ever spotted in a film or television series.",
+    whyInteresting: "Look up a favourite film and somebody has identified the car parked in the background.",
+    category: "Oddly specific", tags: ["cars", "film", "data", "community", "single-subject"],
+    obscurity: 49, originality: 80, interestingness: 80, rabbitHolePotential: 86,
+    related: ["oldcarbrochures", "artofthetitle", "carworks"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "oldcarbrochures", name: "Old Car Brochures",
+    url: "http://www.oldcarbrochures.com/",
+    description: "Scanned sales brochures for classic American cars.",
+    whyInteresting: "Painted skies, enormous fins and families who are very pleased with their new car.",
+    category: "Oddly specific", tags: ["cars", "retro", "archive", "images", "history"],
+    obscurity: 64, originality: 54, interestingness: 76, rabbitHolePotential: 77,
+    related: ["imcdb", "carworks", "oldbook"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "artofthetitle", name: "Art of the Title",
+    url: "https://www.artofthetitle.com/",
+    description: "The opening titles of films and television, collected and discussed.",
+    whyInteresting: "The two minutes everyone skips turn out to be small films of their own.",
+    category: "Net art", tags: ["film", "design", "animation", "gallery"],
+    obscurity: 44, originality: 66, interestingness: 82, rabbitHolePotential: 77,
+    related: ["moviecensorship", "moria", "fontsinuse"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "moviecensorship", name: "Movie-Censorship.com",
+    url: "https://www.movie-censorship.com/",
+    description: "What was cut from films, and what differs between versions, scene by scene.",
+    whyInteresting: "Someone watched both versions side by side with a stopwatch so that you do not have to.",
+    category: "Oddly specific", tags: ["film", "data", "single-subject", "community"],
+    obscurity: 55, originality: 70, interestingness: 77, rabbitHolePotential: 80,
+    related: ["artofthetitle", "moria", "imcdb"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "moria", name: "Moria: Science Fiction, Horror and Fantasy Reviews",
+    url: "https://www.moriareviews.com/",
+    description: "Thousands of reviews of science fiction, horror and fantasy films, famous and terrible.",
+    whyInteresting: "One critic has been watching everything for decades, including the films nobody admits to.",
+    category: "Oddly specific", tags: ["film", "scary", "fiction", "personal"],
+    obscurity: 61, originality: 50, interestingness: 74, rabbitHolePotential: 85,
+    related: ["artofthetitle", "classichorror", "creepypasta"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "classichorror", name: "Classic-Horror.com",
+    url: "https://classic-horror.com/",
+    description: "Reviews and history of horror films, old ones especially.",
+    whyInteresting: "A good way to find a scary film from before everything was a sequel.",
+    category: "Oddly specific", tags: ["film", "scary", "history"],
+    obscurity: 68, originality: 46, interestingness: 70, rabbitHolePotential: 71,
+    related: ["moria", "creepypasta", "artofthetitle"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "fashionhistory", name: "Fashion History Timeline",
+    url: "https://fashionhistory.fitnyc.edu/",
+    description: "What people wore, century by century and decade by decade.",
+    whyInteresting: "Paintings and photographs with every garment explained, written by a fashion college.",
+    category: "History & myth", tags: ["fashion", "history", "design", "images", "education"],
+    obscurity: 46, originality: 60, interestingness: 80, rabbitHolePotential: 82,
+    related: ["costumer", "oldbook", "ancientegypt"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "costumer", name: "The Costumer's Manifesto",
+    url: "https://costumes.org/",
+    description: "A long-running library of costume history, patterns and links.",
+    whyInteresting: "Built for people who sew for the theatre, and useful to anyone who wants to know how a corset works.",
+    category: "History & myth", tags: ["fashion", "history", "textiles", "personal", "reference"],
+    obscurity: 72, originality: 58, interestingness: 74, rabbitHolePotential: 84,
+    related: ["fashionhistory", "stitchmaps", "medievalists"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "rsssf", name: "RSSSF",
+    url: "https://www.rsssf.org/",
+    description: "Football results and tables from every country and almost every year.",
+    whyInteresting: "Volunteers have typed up leagues you did not know existed. Plain text, and endless.",
+    category: "Oddly specific", tags: ["sports", "data", "archive", "community"],
+    obscurity: 56, originality: 57, interestingness: 73, rabbitHolePotential: 90,
+    related: ["olympedia", "uniwatch", "wheresgeorge"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "olympedia", name: "Olympedia",
+    url: "https://www.olympedia.org/",
+    description: "Every Olympic athlete, result and strange event, researched by historians.",
+    whyInteresting: "Read the biographies. There are spies, princes, and medals once given for town planning.",
+    category: "Oddly specific", tags: ["sports", "data", "history", "reference"],
+    obscurity: 50, originality: 58, interestingness: 79, rabbitHolePotential: 88,
+    related: ["rsssf", "eyewitness", "uniwatch"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "uniwatch", name: "Uni Watch",
+    url: "https://www.uni-watch.com/",
+    description: "The obsessive study of sports uniforms.",
+    whyInteresting: "Paul Lukas cares about stripes, sock heights and the wrong shade of green so that you can too.",
+    category: "Oddly specific", tags: ["sports", "fashion", "design", "blogs", "single-subject"],
+    obscurity: 41, originality: 69, interestingness: 75, rabbitHolePotential: 68,
+    related: ["fashionhistory", "olympedia", "rsssf"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "wheresgeorge", name: "Where's George?",
+    url: "https://www.wheresgeorge.com/",
+    description: "Type in the serial number of a dollar bill and see where it has been.",
+    whyInteresting: "People have been stamping and tracking banknotes here for decades. Your bill may have a history.",
+    category: "Oddly specific", tags: ["money", "community", "data", "maps"],
+    obscurity: 31, originality: 83, interestingness: 79, rabbitHolePotential: 62,
+    related: ["rsssf", "longbets", "seat61"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "standardebooks", name: "Standard Ebooks",
+    url: "https://standardebooks.org/",
+    description: "Free classic books, beautifully typeset by volunteers.",
+    whyInteresting: "The same old novels as elsewhere, but someone has cared about every comma. Good detective stories too.",
+    category: "Archives", tags: ["books", "free-books", "open-source", "typography"],
+    obscurity: 42, originality: 61, interestingness: 80, rabbitHolePotential: 84,
+    related: ["gutenberg", "neglectedbooks", "oldbook"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "gutenberg", name: "Project Gutenberg",
+    url: "https://www.gutenberg.org/",
+    description: "More than 75,000 free books, collected by volunteers.",
+    whyInteresting: "Well known for a good reason. Look past the famous novels: old cookbooks, travel diaries and crime stories are all here.",
+    category: "Archives", tags: ["books", "free-books", "archive", "classic"],
+    obscurity: 5, originality: 68, interestingness: 84, rabbitHolePotential: 97,
+    related: ["standardebooks", "sacredtexts", "neglectedbooks"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "neglectedbooks", name: "The Neglected Books Page",
+    url: "https://neglectedbooks.com/",
+    description: "Where forgotten books are remembered.",
+    whyInteresting: "Reviews of novels that were praised once and then disappeared. You will leave with a list.",
+    category: "Archives", tags: ["books", "essays", "personal", "obsolete"],
+    obscurity: 73, originality: 69, interestingness: 80, rabbitHolePotential: 87,
+    related: ["standardebooks", "mikegrost", "craigmod"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "drawabox", name: "Drawabox",
+    url: "https://drawabox.com/",
+    description: "A free course that teaches drawing from the very beginning, starting with straight lines.",
+    whyInteresting: "It asks you to draw 250 boxes. People complain, do it, and discover that they can draw.",
+    category: "Toys & tools", tags: ["drawing", "learn", "tutorial", "education"],
+    obscurity: 30, originality: 62, interestingness: 78, rabbitHolePotential: 74,
+    related: ["shapecatcher", "redblob", "bookofshaders"], verified: true, checked: "23 December 2026"
+  },
+  {
+    id: "phrasefinder", name: "The Phrase Finder",
+    url: "https://www.phrases.org.uk/",
+    description: "Where thousands of English sayings really come from.",
+    whyInteresting: "Researched by Gary Martin since 1997. Most of the explanations your uncle told you are wrong.",
+    category: "Language & type", tags: ["language", "history", "reference", "personal"],
+    obscurity: 40, originality: 53, interestingness: 78, rabbitHolePotential: 87,
+    related: ["shadychars", "languagelog", "onelook"], verified: true, checked: "23 December 2026"
   }
 ];
 
 /* Hyperlinks seen on the pages themselves on the date above: source id -> [target id, link text]. Facts, not suggestions. */
-const OBSERVED_LINKS = {
+const OBSERVED_LINKS = { 
   appleton: [["worrydream", "– User Interface: A Personal View (1989)"]],
   archiveteam: [["fileformats", "fileformats.archiveteam.org"]],
   bitsy: [["decker", "decker"]],
@@ -3320,6 +4266,7 @@ const LEVELS = { nicky: 1, pudding: 1, musiclab: 1, animatedknots: 1, snowcrysta
 
 /* Completes "Both ..." when two sites share a tag. */
 const TAG_PHRASES = {
+  'true-crime': 'take real crimes seriously', unsolved: 'follow cases nobody has solved', 'cold-cases': 'keep old cases open', 'missing-persons': 'keep looking for people who disappeared', 'serial-killers': 'study crimes that were repeated', 'detective-fiction': 'love a good murder mystery', scary: 'set out to frighten you', ghosts: 'collect ghost stories', paranormal: 'record what people say they saw', cryptids: 'look for creatures nobody has caught', relaxing: 'help you calm down', ambient: 'make a room out of sound', learn: 'teach from the very beginning', 'how-things-work': 'explain ordinary machines', 'free-books': 'give books away', 'ancient-history': 'go back to the ancient world', medieval: 'live partly in the Middle Ages', recipes: 'give recipes you can cook',
   preservation: 'keep something alive that was meant to disappear', emulation: 'run old machines in software', archive: 'gather a scattered subject into one place', personal: 'are the long work of one person', community: 'are kept going by volunteers', visual: 'argue with pictures more than words', 'browser-based': 'put a whole instrument inside a web page', essays: 'think out loud at length', reference: 'try to be complete about a small world', 'single-subject': 'refuse to talk about anything else', 'open-source': 'show you their own workings',
   interactive: 'only make sense once you touch them', history: 'explain the present by digging behind it', 'web-history': 'treat the early web as something worth excavating', maps: 'turn a subject into a map', research: 'report on questions few others are asking', independent: 'exist outside the big platforms by choice', music: 'approach music from an odd angle', simulation: 'build a small world and let it run', wiki: 'are written by whoever turns up', games: 'take play seriously', 'programming-languages': 'ask what a programming language can be', 'operating-systems': 'imagine a different computer to live in', hardware: 'open the case and look at the parts',
   mathematics: 'make mathematics visible', geometry: 'are about shape, and what shape allows', unix: 'belong to the Unix family', retro: 'prefer how it used to look', esoteric: 'are difficult on purpose', puzzles: 'set problems for pleasure', gallery: 'arrange objects so you can compare them', obsolete: 'care about technology everyone else dropped', slow: 'work at a much slower speed than the rest of the web', generative: 'let simple rules make the picture', fractals: 'follow one shape down through its own detail', numbers: 'collect numbers the way others collect stamps', experiments: 'run an experiment in public', physics: 'show physics in motion',
@@ -3334,23 +4281,23 @@ const WEAK_TAGS = new Set(['personal', 'community', 'visual', 'archive', 'refere
 const THEMES = [
   { id: 'constraint', name: 'working inside a limit', tags: ['tiny-code', 'ascii', 'esoteric', 'game-making', 'slow', 'off-grid', 'papercraft', 'origami', 'teletext', 'puzzles', 'retro'], says: 'accepts a hard limit and finds freedom inside it', ask: 'What becomes possible only when most options are taken away?' },
   { id: 'notation', name: 'inventing a notation', tags: ['writing-systems', 'programming-languages', 'language', 'typography', 'maps', 'mathematics', 'textiles', 'constructed-languages', 'live-coding', 'unicode', 'punctuation', 'cryptography', 'hypertext'], says: 'depends on a set of marks somebody had to invent', ask: 'How does the way we write something down change what we are able to think about it?' },
-  { id: 'memory', name: 'deciding what to remember', tags: ['preservation', 'archive', 'obsolete', 'oral-history', 'geocities', 'web-history', 'abandonware', 'history', 'bbs', 'images'], says: 'decides what gets remembered, and by whom', ask: 'Who chooses what survives, and what is lost by their choice?' },
+  { id: 'memory', name: 'deciding what to remember', tags: ['preservation', 'archive', 'obsolete', 'oral-history', 'geocities', 'web-history', 'abandonware', 'history', 'bbs', 'images', 'ancient-history', 'missing-persons', 'cold-cases', 'true-crime'], says: 'decides what gets remembered, and by whom', ask: 'Who chooses what survives, and what is lost by their choice?' },
   { id: 'hidden', name: 'making the invisible visible', tags: ['radio', 'shortwave', 'infrastructure', 'underground', 'cold-war', 'hardware', 'reverse-engineering', 'physics', 'data', 'telephony', 'theory', 'weather', 'cryptography'], says: 'reveals something that is normally out of sight', ask: 'What is all around us that we lack only the right instrument to notice?' },
   { id: 'emergence', name: 'simple rules, strange results', tags: ['generative', 'artificial-life', 'simulation', 'fractals', 'geometry', 'games', 'numbers', 'ecology', 'esoteric'], says: 'starts from simple rules and ends somewhere surprising', ask: 'How little do you have to specify before something starts to surprise its maker?' },
   { id: 'devotion', name: 'devotion to one small thing', tags: ['single-subject', 'personal', 'calculators', 'typewriters', 'instruments', 'gallery', 'mechanical', 'reference', 'origami', 'wiki'], says: 'is the result of somebody caring far more than was necessary', ask: 'What do you learn about a whole world by paying attention to one small part of it?' },
   { id: 'time', name: 'a different sense of time', tags: ['slow', 'live', 'history', 'spaceflight', 'experiments', 'obsolete', 'infinite', 'field-recording', 'unfinished', 'oral-history'], says: 'runs on a clock of its own', ask: 'What only becomes visible if you wait much longer, or look much faster, than people usually do?' },
   { id: 'machine', name: 'the personality of machines', tags: ['emulation', 'operating-systems', 'robots', 'hardware', 'electronics', 'mechanical', 'macintosh', 'mainframes', 'telephony', 'instruments', 'retro'], says: 'treats a machine as something with a character', ask: 'When does a machine stop being a tool and start being company?' },
   { id: 'place', name: 'mapping a place', tags: ['maps', 'places', 'architecture', 'sound-map', 'cities', 'photography', 'field-recording', 'geocities', 'monuments', 'railways', 'infrastructure'], says: 'is really a way of describing a place', ask: 'What would a map look like if it showed what people care about there?' },
-  { id: 'doubt', name: 'the edge of belief', tags: ['mystery', 'hoaxes', 'fiction', 'unsettling', 'experiments', 'manuscripts', 'humour', 'speculative', 'net-art', 'infinite'], says: 'plays at the border between true and made up', ask: 'What makes people believe something, and what does it take to stop?' },
+  { id: 'doubt', name: 'the edge of belief', tags: ['mystery', 'hoaxes', 'fiction', 'unsettling', 'paranormal', 'ghosts', 'cryptids', 'unsolved', 'conspiracies', 'experiments', 'manuscripts', 'humour', 'speculative', 'net-art', 'infinite'], says: 'plays at the border between true and made up', ask: 'What makes people believe something, and what does it take to stop?' },
   { id: 'crowd', name: 'made by strangers together', tags: ['community', 'wiki', 'collaborative', 'open-source', 'random', 'video', 'demoscene', 'remix', 'blogs'], says: 'only exists because strangers cooperated', ask: 'What can a crowd make that no one in it could have planned?' },
   { id: 'teach', name: 'learning by handling', tags: ['interactive', 'education', 'tutorial', 'simulation', 'visual', 'live-coding', 'game-making', 'physics', 'mathematics'], says: 'would rather let you handle an idea than describe it', ask: 'Which ideas can be understood only by moving them around with your own hands?' }
 ];
 
 /* The six explorers. Each is a set of preferences and a voice, used by whichever engine is running. */
 const EXPLORERS = [
-  { id: 'archaeologist', name: 'The Archaeologist', tint: '#c79a4a', line: 'Goes where the links are already broken.', bio: 'Assumes that everything interesting has already been thrown away once. Digs through archives layer by layer and is suspicious of anything with a recent date.', method: 'Prefers old, preserved and abandoned things. Ranks age and neglect above polish.', tags: ['preservation', 'archive', 'obsolete', 'web-history', 'geocities', 'history', 'abandonware', 'bbs', 'emulation', 'oral-history', 'retro', 'mainframes'], cats: ['Archives', 'Computing history'], asks: ['What happened to {a} after everyone stopped looking at {b}?', 'Who kept {a} when {b} was thrown away?', 'What did {b} look like before {a} replaced it?'], keeps: ['Worth the digging.', 'Old layer, good condition.', 'Somebody buried this carefully.'], drops: ['Too recent for me.', 'Surface material.'] },
-  { id: 'scientist', name: 'The Scientist', tint: '#5fa0c9', line: 'Would like to see the working.', bio: 'Patient, exact and quietly thrilled by odd results. Trusts pages with diagrams, footnotes and a stated method, and follows theory further than is comfortable.', method: 'Prefers research, mathematics and simulation. Ranks depth and rabbit-hole potential above charm.', tags: ['research', 'mathematics', 'physics', 'geometry', 'simulation', 'experiments', 'theory', 'fractals', 'numbers', 'reference', 'data', 'spaceflight', 'artificial-life'], cats: ['Science', 'Mathematics'], asks: ['Can {a} explain anything about {b}?', 'What would an experiment joining {a} and {b} look like?', 'Is there a model underneath both {a} and {b}?'], keeps: ['The method is sound.', 'Reproducible, and strange.', 'Good evidence.'], drops: ['Not enough to test.', 'Interesting, but outside the question.'] },
-  { id: 'collector', name: 'The Collector', tint: '#ab8edb', line: 'One of each, please, with a label.', bio: 'Loves people who love one thing. Visits personal sites the way others visit friends and never leaves without asking what else is in the cupboard.', method: 'Prefers personal sites, small communities and single subjects. Ranks devotion above scale.', tags: ['personal', 'single-subject', 'blogs', 'community', 'gallery', 'independent', 'typewriters', 'calculators', 'humour', 'photography', 'instruments'], cats: ['Oddly specific', 'Small web', 'Language & type'], asks: ['Who collects {a}, and do they know the people who care about {b}?', 'What is the smallest community devoted to {a} and {b}?', 'Why would one person give years to {a}?'], keeps: ['One for the shelf.', 'Clearly loved.', 'I would like to meet whoever made this.'], drops: ['Not personal enough.', 'I already have something like this.'] },
+  { id: 'archaeologist', name: 'The Archaeologist', tint: '#c79a4a', line: 'Goes where the links are already broken.', bio: 'Assumes that everything interesting has already been thrown away once. Digs through archives layer by layer and is suspicious of anything with a recent date.', method: 'Prefers old, preserved and abandoned things. Ranks age and neglect above polish.', tags: ['preservation', 'archive', 'obsolete', 'web-history', 'geocities', 'history', 'abandonware', 'bbs', 'emulation', 'oral-history', 'retro', 'mainframes'], cats: ['Archives', 'Computing history', 'History & myth'], asks: ['What happened to {a} after everyone stopped looking at {b}?', 'Who kept {a} when {b} was thrown away?', 'What did {b} look like before {a} replaced it?'], keeps: ['Worth the digging.', 'Old layer, good condition.', 'Somebody buried this carefully.'], drops: ['Too recent for me.', 'Surface material.'] },
+  { id: 'scientist', name: 'The Scientist', tint: '#5fa0c9', line: 'Would like to see the working.', bio: 'Patient, exact and quietly thrilled by odd results. Trusts pages with diagrams, footnotes and a stated method, and follows theory further than is comfortable.', method: 'Prefers research, mathematics and simulation. Ranks depth and rabbit-hole potential above charm.', tags: ['research', 'mathematics', 'physics', 'geometry', 'simulation', 'experiments', 'theory', 'fractals', 'numbers', 'reference', 'data', 'spaceflight', 'artificial-life'], cats: ['Science', 'Mathematics', 'Nature & animals'], asks: ['Can {a} explain anything about {b}?', 'What would an experiment joining {a} and {b} look like?', 'Is there a model underneath both {a} and {b}?'], keeps: ['The method is sound.', 'Reproducible, and strange.', 'Good evidence.'], drops: ['Not enough to test.', 'Interesting, but outside the question.'] },
+  { id: 'collector', name: 'The Collector', tint: '#ab8edb', line: 'One of each, please, with a label.', bio: 'Loves people who love one thing. Visits personal sites the way others visit friends and never leaves without asking what else is in the cupboard.', method: 'Prefers personal sites, small communities and single subjects. Ranks devotion above scale.', tags: ['personal', 'single-subject', 'blogs', 'community', 'gallery', 'independent', 'typewriters', 'calculators', 'humour', 'photography', 'instruments'], cats: ['Oddly specific', 'Small web', 'Language & type', 'Crime & mystery'], asks: ['Who collects {a}, and do they know the people who care about {b}?', 'What is the smallest community devoted to {a} and {b}?', 'Why would one person give years to {a}?'], keeps: ['One for the shelf.', 'Clearly loved.', 'I would like to meet whoever made this.'], drops: ['Not personal enough.', 'I already have something like this.'] },
   { id: 'hacker', name: 'The Hacker', tint: '#6faa66', line: 'Reads the source before the page.', bio: 'Judges a site by what happens when you press the wrong button. Fond of tools that do one strange thing and projects that should not have worked.', method: 'Prefers open source, tools and experimental software. Ranks originality above usefulness.', tags: ['open-source', 'browser-based', 'utility', 'esoteric', 'tiny-code', 'programming-languages', 'reverse-engineering', 'hardware', 'unix', 'operating-systems', 'electronics', 'source-code', 'game-making', 'security'], cats: ['Programming', 'Toys & tools'], asks: ['What breaks if you build {a} out of {b}?', 'Is there a tool that treats {a} as if it were {b}?', 'How small can a program about {a} get?'], keeps: ['This should not work. Kept.', 'Good source.', 'Took it apart. Still like it.'], drops: ['Nothing to take apart.', 'Too polished.'] },
   { id: 'artist', name: 'The Artist', tint: '#dc7f55', line: 'Looks first, asks later.', bio: 'Follows colour, movement and nerve. Will forgive a page anything except being ordinary, and stays longest where it is least sure what it is looking at.', method: 'Prefers net art, generative work and unusual design. Ranks originality far above everything.', tags: ['net-art', 'generative', 'visual', 'experimental', 'interactive', 'live-coding', 'music', 'design', 'animation', 'typography', 'architecture', 'collage', 'demoscene'], cats: ['Net art', 'Sound & radio', 'Places & architecture'], asks: ['What does {a} look like when it is made by someone who loves {b}?', 'Could {b} be drawn using only {a}?', 'Where does {a} stop being a technique and become {b}?'], keeps: ['Beautiful, and a little wrong.', 'I stared for a while.', 'Nobody asked for this. Perfect.'], drops: ['I have seen this gesture before.', 'Correct, but dull.'] },
   { id: 'wanderer', name: 'The Wanderer', tint: '#c3c7cd', line: 'Turned left because it was there.', bio: 'Has no subject and no plan. Ignores the best match on principle and comes back with things nobody requested, some of which turn out to be the answer.', method: 'Prefers chance. Ranks nothing, and deliberately includes sites unrelated to the topic.', tags: [], cats: [], asks: ['What do {a} and {b} have in common, if anything?', 'If you walk from {a} without a map, do you ever reach {b}?', 'Why did {a} make me think of {b}?'], keeps: ['No idea why. Keeping it.', 'This was not on the way.', 'A good wrong turn.'], drops: ['Too obvious.', 'Someone expected me here.'] }
@@ -3698,6 +4645,168 @@ const Entities = {
     return { nodes: [...nodes.values()], relationships: [...rel.values()] };
   }
 };
+/* ---------- Finder: understands what a visitor means ----------
+   [label, words and phrases people type, tags that answer them, looser tags]. A label starting with + is offered as a popular subject. */
+const TOPICS = [
+  ['+true crime', 'true crime|murder|murderer|murdered|kill|killer|killing|homicide|crime|criminal|manslaughter|assassin|assassination|victim|forensic|police|court|trial|law|prison|jail|execution|gangster|mafia|robbery|heist|theft|fbi', 'true-crime forensics', 'cold-cases unsolved serial-killers detective-fiction'],
+  ['+unsolved cases', 'unsolved|cold case|cold cases|unsolved case|unsolved murder|unsolved murders|unsolved crime|unidentified|never solved|not solved', 'unsolved cold-cases', 'mystery true-crime missing-persons'],
+  ['serial killers', 'serial killer|serial killers|jack the ripper|ripper|zodiac|psychopath', 'serial-killers', 'true-crime unsolved'],
+  ['missing people', 'missing person|missing persons|missing people|missing|disappeared|disappearance|vanished|kidnapping|abduction', 'missing-persons', 'cold-cases unsolved'],
+  ['+murder mysteries', 'murder mystery|murder mysteries|detective|detective story|detective stories|whodunit|sherlock|sherlock holmes|agatha christie|sleuth|crime novel|crime novels|crime fiction|mystery novel|mystery novels|mystery book|mystery books|thriller', 'detective-fiction', 'true-crime unsolved books'],
+  ['+strange mysteries', 'mystery|mysteries|mysterious|unexplained|strange|weird|enigma|puzzling|bizarre|creepy|eerie|spooky', 'mystery unsettling', 'unsolved paranormal hoaxes outsider'],
+  ['+ghosts and hauntings', 'ghost|ghosts|ghost story|ghost stories|haunted|haunting|haunted house|haunted place|haunted places|spirit|poltergeist|paranormal|supernatural|occult|witch|demon', 'ghosts paranormal', 'folklore scary cryptids'],
+  ['+scary stories', 'scary|scary story|scary stories|horror|horror story|horror stories|creepypasta|creepy story|creepy stories|frightening|terrifying|nightmare|halloween|backrooms', 'scary unsettling', 'ghosts paranormal'],
+  ['+aliens and monsters', 'alien|ufo|uap|extraterrestrial|area 51|roswell|bigfoot|sasquatch|yeti|loch ness|nessie|cryptid|monster|sea monster', 'ufo cryptids', 'paranormal mystery'],
+  ['conspiracies and hoaxes', 'conspiracy|conspiracy theory|conspiracy theories|hoax|fake|fraud|scam|urban legend|urban legends|myth busting|debunk|illuminati', 'conspiracies hoaxes', 'paranormal mystery'],
+  ['+secret codes', 'code breaking|codebreaking|secret code|secret codes|cipher|cypher|encryption|cryptography|enigma machine|spy|espionage|secret message|secret|cia|hidden message', 'cryptography', 'cold-war shortwave unsolved'],
+  ['+myths and legends', 'myth|mythology|legend|folklore|fairy tale|fairy tales|folk tale|gods|goddess|greek gods|norse|viking|dragon|religion|bible', 'myths folklore religion', 'ancient-history fiction'],
+  ['+ancient history', 'ancient|ancient history|egypt|ancient egypt|egyptian|pharaoh|pyramid|mummy|rome|roman|romans|ancient rome|greece|greek|ancient greece|archaeology|hieroglyphs|civilization|civilisation', 'ancient-history archaeology', 'myths medieval'],
+  ['the Middle Ages', 'medieval|middle ages|knight|castle|king|queen|plague|crusade|sword|feudal', 'medieval castles', 'history folklore'],
+  ['history', 'history|historical|past|century|vintage|antique|old days|olden days|heritage', 'history', 'oral-history ancient-history archive'],
+  ['Victorian times', 'victorian|nineteenth century|19th century|victorian era', 'victorian', 'history'],
+  ['wars', 'war|world war|world war 1|world war 2|world war two|world war one|ww1|ww2|wwii|wwi|army|military|soldier|battle|submarine|u boat|nazi|hitler', 'war', 'cold-war history'],
+  ['the Cold War', 'cold war|nuclear|atomic|atomic bomb|bunker|soviet|missile', 'cold-war', 'war underground'],
+  ['+ships and shipwrecks', 'ship|shipwreck|shipwrecks|wreck|sunken ship|sunken ships|titanic|boat|sailor|navy', 'ships', 'pirates ocean war unsolved'],
+  ['pirates', 'pirate|treasure|lost treasure|buried treasure', 'pirates', 'ships history'],
+  ['+space', 'space|outer space|planet|star|astronomy|galaxy|universe|moon|mars|solar system|rocket|nasa|astronaut|cosmos|black hole|telescope|night sky|satellite', 'space astronomy spaceflight', 'physics'],
+  ['+dinosaurs', 'dinosaur|fossil|prehistoric|extinct|jurassic|t rex|trex|paleontology', 'dinosaurs', 'animals'],
+  ['+animals', 'animal|wildlife|zoo|dog|puppy|pet|creature|mammal|fish|snake|bird|birds|cute|cute animal|cute animals|species', 'animals', 'cats nature insects ocean dinosaurs'],
+  ['+cats', 'cat|kitten|kitty', 'cats', 'animals'],
+  ['insects', 'insect|bug|spider|butterfly|bee|ant|beetle', 'insects', 'animals nature'],
+  ['nature', 'nature|outdoors|forest|tree|environment|ecology|earth|landscape', 'nature ecology', 'animals plants weather field-recording'],
+  ['the sea', 'ocean|sea|underwater|marine|deep sea|beach|fish|whale|shark', 'ocean', 'ships animals'],
+  ['volcanoes', 'volcano|earthquake|lava|eruption|natural disaster|natural disasters|disaster', 'volcanoes', 'weather nature'],
+  ['weather', 'weather|storm|lightning|thunder|rain|cloud|hurricane|tornado|snow|climate', 'weather storms', 'nature volcanoes'],
+  ['plants and gardens', 'plant|garden|gardening|flower|herb|botany', 'plants gardening', 'nature'],
+  ['+food and recipes', 'food|recipe|cook|cooking|baking|bake|kitchen|eat|dinner|cake|meal|snack|restaurant|drink', 'food recipes', ''],
+  ['nature sounds', 'nature sounds|nature sound|birdsong|bird song|forest sounds', 'field-recording', 'relaxing sound-map ecology'],
+  ['+how the mind works', 'psychology|mind|brain|personality|personality test|mental|behaviour|behavior|emotion|therapy|neuroscience|illusion|optical illusion', 'psychology quiz', 'dreams research'],
+  ['dreams', 'dream|dreaming|sleep|nightmare|lucid dream|lucid dreaming', 'dreams', 'psychology relaxing'],
+  ['death and funerals', 'death|funeral|cemetery|graveyard|grave|burial|dying|afterlife', 'death', 'ghosts history'],
+  ['old medicine', 'medicine|medical|doctor|surgery|surgeon|disease|health', 'medicine', 'history'],
+  ['+something relaxing', 'relax|relaxing|sleep|calm|calming|sleep sounds|ambient|white noise|rain sounds|meditation|focus|study|study music|cozy|cosy|peaceful|chill|stress', 'relaxing ambient', 'slow nature field-recording generative'],
+  ['+something funny', 'funny|humour|humor|joke|comedy|silly|laugh|meme|hilarious|absurd', 'humour', 'random cats'],
+  ['+when you are bored', 'bored|boredom|boring|random|fun|entertain|entertaining|time waster|waste time|cool|cool website|cool websites|surprise me|interesting', 'random humour', 'interactive games generative'],
+  ['+games to play', 'game|play|video game|video games|puzzle|arcade|retro game|retro games|browser game|browser games|quiz|trivia|board game|minecraft|roblox|pokemon|mario|nintendo', 'games puzzles quiz', 'game-making interactive fiction'],
+  ['making games', 'make a game|make games|game development|game design|game engine', 'game-making', 'games tutorial'],
+  ['+travel', 'travel|holiday|vacation|trip|tourism|adventure|city|cities|country|countries|visit|explore the world', 'travel cities', 'places maps trains'],
+  ['trains', 'train|railway|railroad|subway|metro|underground train|tube', 'trains railways', 'travel infrastructure'],
+  ['cars', 'car|automobile|truck|motorbike|motorcycle|vehicle|driving|engine|mechanic', 'cars', 'how-things-work mechanical'],
+  ['+maps and places', 'map|maps|geography|google maps|place|location|atlas|cartography', 'maps places geography', 'sound-map cities travel'],
+  ['abandoned places', 'abandoned|abandoned place|abandoned places|abandoned building|abandoned buildings|urbex|urban exploration|ruin|derelict|ghost town|ghost towns|underground', 'underground railways retail', 'places architecture cold-war'],
+  ['architecture', 'architecture|architect|building|house|home|skyscraper|brutalism|brutalist|bridge|interior', 'architecture monuments concrete', 'places castles design'],
+  ['+films', 'film|movie|cinema|hollywood|tv|television|tv show|series|actor|director|documentary', 'film', 'video animation scary'],
+  ['videos', 'video|youtube|watch|clip', 'video', 'film live'],
+  ['fashion', 'fashion|clothes|clothing|dress|costume|outfit|style|shoes|jewellery|jewelry|makeup', 'fashion textiles', 'design history'],
+  ['knitting and sewing', 'knit|knitting|sewing|crochet|textile|fabric|embroidery|weaving', 'textiles', 'fashion papercraft'],
+  ['paper and craft', 'craft|diy|paper|origami|make things|paper plane|paper planes|paper airplane|hobby', 'papercraft origami', 'textiles tutorial mechanical'],
+  ['sports', 'sport|football|soccer|olympics|olympic|athlete|basketball|baseball|tennis|cricket|running', 'sports', 'data'],
+  ['money', 'money|finance|coin|banknote|dollar|economy|rich|business|bitcoin|investing', 'money', 'data retail'],
+  ['+free books', 'book|books|reading|read|novel|literature|library|free books|ebook|poetry|poem|author|writer', 'free-books books', 'stories fiction detective-fiction images'],
+  ['+true stories', 'story|stories|tale|storytelling|true story|true stories|memoir|biography', 'stories oral-history', 'fiction essays'],
+  ['interactive fiction', 'text adventure|text adventures|interactive fiction|choose your own adventure|science fiction|sci fi|fantasy', 'fiction', 'stories games speculative'],
+  ['+learn to draw', 'draw|drawing|sketch|sketching|learn to draw|paint|painting|illustration', 'drawing', 'tutorial images generative'],
+  ['+art', 'art|artist|artistic|beautiful|aesthetic|creative|digital art|generative art|gallery', 'net-art generative visual', 'collage demoscene experimental animation'],
+  ['design', 'design|graphic design|logo|poster', 'design', 'typography visual'],
+  ['photography', 'photo|photos|photograph|photography|picture|pictures|image|camera', 'photography images', 'gallery'],
+  ['animation', 'animation|cartoon|gif|gifs|anime', 'animation', 'visual film'],
+  ['+music', 'music|song|songs|band|piano|guitar|synth|synthesizer|instrument|album|singing|playlist|dj', 'music instruments', 'audio live-coding'],
+  ['sounds', 'sound|audio|noise|listen|listening|recording|podcast', 'audio field-recording sound-map', 'music radio ambient'],
+  ['+radio', 'radio|broadcast|broadcasting|shortwave|signal|numbers station|numbers stations|ham radio', 'radio shortwave', 'live audio'],
+  ['phones', 'phone|telephone|phone call|hacking phones|phreaking', 'telephony', 'hardware'],
+  ['+old computers', 'old computer|old computers|retro computer|retro computers|vintage computer|vintage computers|computer|pc|mac|macintosh|apple|windows|dos|commodore|historical computing|retro computing', 'emulation mainframes operating-systems macintosh hardware', 'retro abandonware unix'],
+  ['+the early internet', 'old internet|old web|early internet|early web|90s|1990s|90s internet|90s website|90s websites|2000s|nostalgia|nostalgic|geocities|old website|old websites|y2k|bulletin board|bulletin boards|bbs|lost websites|flash games', 'geocities web-history bbs', 'retro abandonware preservation'],
+  ['the small web', 'internet|website|websites|web|blog|blogs|homepage|personal website|personal websites|indie web|small web|search engine', 'blogs independent', 'personal hypertext web-history'],
+  ['programming', 'program|programs|programming|code|coding|software|developer|python|javascript|programming language|programming languages|app', 'programming-languages source-code game-making', 'tutorial open-source esoteric tiny-code'],
+  ['strange programming languages', 'esoteric language|esoteric languages|esoteric|esolang|weird programming language|forgotten programming languages|tiny program|tiny programs|code golf', 'esoteric tiny-code', 'programming-languages'],
+  ['+hacking and taking things apart', 'hack|hacking|hacker|reverse engineering|security|lock picking|lockpicking|lock|cyber', 'security reverse-engineering', 'cryptography hardware'],
+  ['+how things work', 'how things work|how do things work|how it works|how does it work|engineering|engineer|machine|mechanism|gears|gear|invention|inventor|explain|explained', 'how-things-work mechanical inventions', 'education interactive physics cars electronics'],
+  ['electronics', 'electronics|electricity|circuit|chip|robot|robotics|gadget|arduino', 'electronics robots hardware', 'reverse-engineering mechanical'],
+  ['+science experiments', 'science|scientific|experiment|experiments|physics|chemistry|biology|laboratory|scientist|research', 'physics experiments research', 'simulation education psychology space'],
+  ['artificial life', 'artificial life|evolution|simulation|simulator|life simulation|ai|artificial intelligence|machine learning', 'artificial-life simulation', 'generative'],
+  ['+maths made visual', 'math|maths|mathematics|algebra|geometry|calculus|number|numbers|equation|fractal|fractals|probability', 'mathematics geometry fractals numbers', 'theory interactive statistics'],
+  ['learning something', 'learn|learning|tutorial|course|school|lesson|teach|education|homework|kids|children|educational', 'education tutorial learn', 'interactive how-things-work'],
+  ['+languages', 'language|languages|linguistics|word|words|grammar|dictionary|alphabet|script|writing system|writing systems|translate|slang|saying|sayings|phrase|phrases|etymology', 'language writing-systems constructed-languages punctuation', 'unicode'],
+  ['invented languages', 'invented language|invented languages|made up language|made up languages|conlang|conlangs|elvish|klingon|esperanto', 'constructed-languages', 'language writing-systems'],
+  ['fonts', 'font|fonts|typography|typeface|lettering|calligraphy|handwriting', 'typography', 'writing-systems design'],
+  ['useful tools', 'tool|tools|utility|useful|useful website|useful websites|useful tool|useful tools|calculator|generator|converter|productivity', 'utility calculators', 'browser-based'],
+  ['collections of one thing', 'collection|collecting|collector|hobbyist|niche|obsession|museum', 'single-subject gallery', 'personal'],
+  ['typewriters', 'typewriter|typing machine', 'typewriters', ''],
+  ['old technology', 'technology|tech|obsolete|obsolete technology|old technology|cassette|vhs|floppy disk|vinyl|gadgets', 'obsolete', 'retro preservation hardware'],
+  ['archives', 'archive|archives|preservation|preserve|digital preservation|lost media|abandonware|old software', 'preservation abandonware', 'archive obsolete'],
+  ['statistics', 'data|statistics|chart|graph|visualization|visualisation|infographic', 'data statistics', 'visual interactive'],
+  ['simple living', 'off grid|off the grid|sustainability|sustainable|solar|minimalism|slow|simple living', 'off-grid slow', 'nature']
+];
+
+const Finder = {
+  STOP: new Set("a an the of and or for in on to with about from by at as is are was were be been i im me my we you your it its this that these those there here what which who whom whose where when why how do does did can could would should will want wanna need find finding found show give get got look looking search searching like some any all more most very really good best great nice top please help tell know something anything stuff thing things etc site sites website websites online page pages hard easy new obscure hidden unusual forgotten independent".split(' ')),
+  /* Real words that say little about a subject. They break ties, never decide a match. */
+  SOFT: new Set('case people person man woman time day year world old big small little part kind type list article make made making real true free fact famous history story project idea place work life best visual experimental historical digital weird strange learn learning lesson lessons tutorial course beginner school kids'.split(' ')),
+  /* "mysteries" and "mystery", "haunted" and "haunting" meet in the same form. */
+  stem(w) {
+    if (w.length > 3) { if (/ies$/.test(w) && w.length > 4) w = w.slice(0, -3) + 'y'; else if (/(ss|sh|ch|x|z)es$/.test(w)) w = w.slice(0, -2); else if (/s$/.test(w) && !/(ss|us|is)$/.test(w)) w = w.slice(0, -1); }
+    const cut = w.replace(/(ing|ed)$/, ''); if (cut !== w && cut.length >= 3 && /[aeiouy]/.test(cut)) w = cut.replace(/([^aeiouls])\1$/, '$1'); return w.length > 3 ? w.replace(/e$/, '') : w;
+  },
+  plain: t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/['\u2019]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim(),
+  split(t) { return this.plain(t).split(' ').filter(Boolean); },
+  key(t) { return this.split(t).map(w => this.stem(w)).join(' '); },
+  /* Built once per catalogue, then every search is a walk over ready-made sets. */
+  index() {
+    if (this.from === Catalog.byId) return this.docs; this.from = Catalog.byId; const bag = t => new Set(this.split(t).map(w => this.stem(w)));
+    this.docs = Catalog.all.map(d => ({ d, name: bag(d.name + ' ' + hostOf(d.url).split('/')[0].replace(/\.\w+$/, '')), tags: new Set(d.tags), tagw: bag(d.tags.join(' ')), cat: bag(d.category), body: bag(d.description), why: bag(d.whyInteresting) }));
+    this.docs.forEach(x => { x.all = new Set([...x.name, ...x.tagw, ...x.cat, ...x.body]); });
+    this.df = new Map(); for (const x of this.docs) for (const w of new Set([...x.name, ...x.tagw, ...x.cat, ...x.body, ...x.why])) this.df.set(w, (this.df.get(w) || 0) + 1);
+    this.topics = TOPICS.map(([label, say, tags, near]) => ({ label: label.replace(/^\+/, ''), show: label[0] === '+', say: new Set([label, ...say.split('|')].map(s => this.key(s))), one: [...new Set(say.split('|').map(s => this.key(s)).filter(s => !s.includes(' ')))], tags: tags.split(' ').filter(t => Catalog.tagCount.has(t)), near: near.split(' ').filter(t => Catalog.tagCount.has(t)) })).filter(t => t.tags.length);
+    this.says = new Map(); for (const t of this.topics) for (const s of t.say) { if (!this.says.has(s)) this.says.set(s, []); this.says.get(s).push(t); }
+    this.vocab = new Map(); const learn = w => { if (w.length > 3 && !/\d/.test(w)) this.vocab.set(w, 1); }; for (const [, say] of TOPICS) say.split('|').forEach(s => this.split(s).forEach(learn)); for (const x of Catalog.all) { x.tags.forEach(t => this.split(t).forEach(learn)); this.split(x.name).forEach(learn); }
+    this.softs = new Set([...this.SOFT].map(w => this.stem(w))); return this.docs;
+  },
+  /* A wrong letter counts as a slip only if the keys are neighbours or both are vowels; otherwise "potter" would become "poster". */
+  slip(a, b) {
+    if (a === b) return 0; if (/[aeiou]/.test(a) && /[aeiouy]/.test(b)) return 1;
+    const at = c => { for (const [y, row] of ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].entries()) { const x = row.indexOf(c); if (x > -1) return [x + y * .4, y]; } return [99, 99]; }, [p, u] = at(a), [q, v] = at(b); return Math.abs(p - q) < 1.1 && Math.abs(u - v) < 2 ? 1 : 2;
+  },
+  /* Letters added, dropped, changed or swapped between two words. */
+  apart(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return 9; let p = [], q = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) { const r = [i]; let low = i; for (let j = 1; j <= b.length; j++) { r[j] = Math.min(q[j] + 1, r[j - 1] + 1, q[j - 1] + this.slip(a[i - 1], b[j - 1])); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) r[j] = Math.min(r[j], p[j - 2] + 1); low = Math.min(low, r[j]); } if (low > max) return 9; p = q; q = r; }
+    return q[b.length];
+  },
+  spell(w) {
+    if (w.length < 4 || /\d/.test(w) || this.STOP.has(w) || this.vocab.has(w) || this.df.has(this.stem(w)) || this.says.has(this.stem(w))) return w;
+    const max = w.length < 7 ? 1 : 2; let best = w, m = max + .5; for (const v of this.vocab.keys()) { const n = this.apart(w, v, max) + (v[0] === w[0] ? 0 : .6); if (n < m) { m = n; best = v; } } return best;
+  },
+  /* Turns text into the subjects behind it. */
+  read(text, partial) {
+    this.index(); const typed = this.split(text), words = typed.map((w, i) => partial && i === typed.length - 1 ? w : this.spell(w)), stems = words.map(w => this.stem(w)), units = [], used = new Set();
+    for (let n = Math.min(5, words.length); n > 1; n--) for (let i = 0; i + n <= words.length; i++) { if (stems.slice(i, i + n).some((_, k) => used.has(i + k))) continue; const t = this.says.get(stems.slice(i, i + n).join(' ')); if (t) { for (let k = 0; k < n; k++) used.add(i + k); units.push({ word: words.slice(i, i + n).join(' '), stems: stems.slice(i, i + n).filter(s => !this.softs.has(s)), topics: t, w: 1.25 }); } }
+    const left = words.map((w, i) => i).filter(i => !used.has(i)), real = left.filter(i => !this.STOP.has(words[i])), take = real.length || units.length ? real : left;
+    take.forEach(i => { const s = stems[i], n = this.df.get(s) || 0; units.push({ word: words[i], stems: [s], topics: this.says.get(s) || [], soft: this.softs.has(s), last: partial && i === words.length - 1, w: this.softs.has(s) ? .18 : n ? clamp(Math.log(1 + this.docs.length / n) / 3.4, .7, 1.4) : 1 }); });
+    if (units.length && units.every(u => u.soft)) units.forEach(u => { u.w = 1; u.soft = false; });
+    const fixed = words.join(' '); return { units, fixed: fixed !== typed.join(' ') ? fixed : '' };
+  },
+  /* How well one site answers one part of the question, from 0 to 1, and the reason. */
+  meet(x, u) {
+    let s = 0, why = ''; const up = (v, t) => { if (v > s) { s = v; why = t; } }, all = set => u.stems.length && u.stems.every(w => set.has(w) || (u.last && w.length > 2 && [...set].some(y => y.startsWith(w))));
+    for (const t of u.topics) { const hit = t.tags.filter(g => x.tags.has(g)); if (hit.length) up(1 - (t.tags.indexOf(hit[0]) ? .06 : 0), 'About ' + hit.slice(0, 2).map(g => g.replace(/-/g, ' ')).join(' and ')); }
+    if (all(x.tagw)) up(1, `About ${u.word}`); if (all(x.name)) up(u.soft ? .5 : .9, `Named for "${u.word}"`); if (all(x.body)) up(.66, `Mentions "${u.word}"`); if (all(x.cat)) up(.6, `Filed under ${x.d.category}`); if (all(x.why)) up(.42, `Mentions "${u.word}"`);
+    for (const t of u.topics) { const g = t.near.find(g => x.tags.has(g)); if (g) up(.36, `Close to the subject: ${g.replace(/-/g, ' ')}`); }
+    if (s && s < 1 && (all(x.name) || all(x.body))) s = Math.min(1, s + .08); return [s, why];
+  },
+  find(text, { partial = false } = {}) {
+    const { units, fixed } = this.read(text, partial), total = units.reduce((s, u) => s + u.w, 0) || 1, hits = [];
+    for (const x of this.docs) {
+      if (Catalog.blocked(x.d)) continue; let s = 0, extra = 0; const why = new Set(); let solid = false;
+      for (const u of units) { const [v, t] = this.meet(x, u); if (!v) continue; s += v * u.w; if (!u.soft) { solid = true; why.add(t); } for (const w of u.stems) extra += x.all.has(w) ? 1.6 : 0; for (const w of u.stems) extra += x.name.has(w) ? 1 : 0; for (const p of u.topics) extra += Math.min(2, p.tags.filter(g => x.tags.has(g)).length) + Math.min(2, p.one.filter(w => x.all.has(w)).length); }
+      if (solid) hits.push({ id: x.d.id, fit: s / total, rank: s / total + Math.min(extra / units.length, 7) * .025 + (x.d.interestingness - 75) / 500, why: [...why].slice(0, 2).join('. ') });
+    }
+    hits.sort((a, b) => b.rank - a.rank); const topics = [...new Set(units.flatMap(u => u.topics))]; return { hits, units, fixed, topics };
+  },
+  /* Subjects to try next: neighbours of what was asked, always ones that have something to show. */
+  also(topics, n = 6) { const near = new Set(topics.flatMap(t => [...t.near, ...t.tags])); return this.topics.filter(t => !topics.includes(t) && t.tags.some(g => near.has(g))).sort((a, b) => b.tags.filter(g => near.has(g)).length - a.tags.filter(g => near.has(g)).length || b.show - a.show).slice(0, n).map(t => t.label); },
+  popular() { this.index(); return this.topics.filter(t => t.show).map(t => t.label); },
+  strength: f => f >= .85 ? 'Strong match' : f >= .55 ? 'Good match' : 'Loose match'
+};
 
 /* ---------- 8. Exploration engine ----------
    Every screen that "explores" talks to this interface and nothing else, so the demonstration engine can be
@@ -3736,18 +4845,6 @@ class ExplorationEngine {
 /* Works only on the catalogue in this file. No network, no AI: keyword matching and graph walks. */
 class DemoEngine extends ExplorationEngine {
   name = 'Demonstration engine'; simulated = true;
-  static STOP = new Set('a an the of and or for in on to with about from by at is are i want find me obscure experimental unusual strange weird odd forgotten hidden interesting internet web website websites site sites online project projects thing things based'.split(' '));
-  static CONCEPTS = [
-    [/architect|building|brutalis/, ['architecture', 'places', 'monuments', 'concrete']], [/programming|coding|\bcode\b|compiler/, ['programming-languages', 'source-code', 'esoteric', 'open-source']],
-    [/comput|\bpcs?\b|retro/, ['emulation', 'mainframes', 'operating-systems', 'hardware', 'retro']], [/histor|vintage|old\b|antique|past/, ['history', 'preservation', 'oral-history', 'obsolete']],
-    [/preserv|archiv|digital decay|lost/, ['preservation', 'archive', 'web-history', 'obsolete']], [/scien|physic|experiment/, ['experiments', 'physics', 'research', 'simulation']],
-    [/math|geometr|number/, ['mathematics', 'geometry', 'fractals', 'numbers', 'theory']], [/visual|graphic|image/, ['visual', 'generative', 'interactive']],
-    [/radio|broadcast|signal/, ['radio', 'shortwave', 'live']], [/music|sound|audio|noise|listen/, ['music', 'audio', 'field-recording', 'instruments']],
-    [/\bart\b|artist|generative|drawing/, ['net-art', 'generative', 'experimental', 'visual']], [/space|moon|rocket|nasa|astro/, ['spaceflight']], [/map|geograph|place/, ['maps', 'places']],
-    [/war|spy|military|nuclear|secret/, ['cold-war', 'cryptography', 'shortwave', 'underground']], [/game|play/, ['games', 'game-making', 'puzzles', 'interactive']], [/alphabet|script|writing|linguist|human language|conlang/, ['language', 'writing-systems', 'constructed-languages']],
-    [/font|typograph|letter|punctuat/, ['typography', 'punctuation', 'writing-systems']], [/blog|personal|homepage|indie/, ['personal', 'independent', 'blogs']], [/robot|automat/, ['robots', 'mechanical', 'artificial-life']], [/life|biolog|evol|nature|animal/, ['artificial-life', 'nature', 'ecology']],
-    [/slow|sustain|climate|solar|repair/, ['slow', 'off-grid']], [/hoax|myster|unexplained|creepy|paranormal/, ['mystery', 'hoaxes', 'unsettling']], [/machine|mechanic|gear|calculat/, ['mechanical', 'calculators', 'typewriters', 'hardware']], [/tiny|small|minimal/, ['tiny-code', 'slow']]
-  ];
   pace(ms) { return wait(ms * { instant: 0, normal: 1, slow: 2.2 }[store.data.settings.pace]); }
 
   async discoverWebsites({ exclude = [], unseenOnly = true, count = 1 } = {}) {
@@ -3788,45 +4885,19 @@ class DemoEngine extends ExplorationEngine {
     return this.wrap(Catalog.sort(Catalog.near(id).filter(d => !skip.has(d.id)), 'rabbit').map(d => { const w = Relations.why(from, d); return { id: d.id, reason: w.text.replace(/\.$/, ''), status: w.status }; }).sort((a, b) => order[a.status] - order[b.status]));
   }
 
-  terms(text) {
-    const q = text.toLowerCase().replace(/programming languages?/g, 'programming-languages').replace(/[^\p{L}\p{N}\s-]/gu, ' ');
-    const raw = [...new Set(q.split(/\s+/).filter(w => w.length > 1))], strong = raw.filter(w => !DemoEngine.STOP.has(w));
-    const words = strong.length ? strong : raw; /* "experimental" alone is still a search */
-    const tags = new Set(); for (const [re, t] of DemoEngine.CONCEPTS) if (words.some(w => re.test(w))) t.forEach(x => tags.add(x));
-    return { words, tags: [...tags].filter(t => Catalog.tagCount.has(t)) };
-  }
-
   async researchTopic(text, { depth = 2, onStage = () => {}, explorer = null } = {}) {
-    onStage(0); await this.pace(450);
-    const { words, tags } = this.terms(text), scored = [];
-    onStage(1); await this.pace(650);
-    const root = w => w.replace(/(ies|ing|ed|es|s|al)$/, '') || w;
-    const docs = Catalog.all.filter(d => !Catalog.blocked(d)).map(d => ({ d, name: d.name.toLowerCase(), tags: d.tags.join(' '), cat: d.category.toLowerCase(), body: (d.description + ' ' + d.whyInteresting).toLowerCase() }));
-    const starts = (text, r) => text.split(/[^\p{L}\p{N}]+/u).some(w => w.startsWith(r));
-    const idf = {}; for (const w of words) { const r = root(w); idf[w] = Math.log(1 + docs.length / (1 + docs.filter(x => starts(x.name + ' ' + x.tags + ' ' + x.cat + ' ' + x.body, r)).length)); }
-    for (const x of docs) {
-      let s = 0; const why = new Set();
-      for (const w of words) {
-        const r = root(w), tag = x.d.tags.find(t => t === w || starts(t, r));
-        const v = (starts(x.name, r) ? 4 : 0) + (tag ? 5 : 0) + (starts(x.cat, r) ? 3 : 0) + (starts(x.body, r) ? 2 : 0);
-        if (v) { s += v * idf[w]; why.add(tag || w); }
-      }
-      for (const t of tags) if (x.d.tags.includes(t)) { s += 3.2 * Math.log(1 + docs.length / Catalog.tagCount.get(t)) * .8; why.add(t); }
-      if (s > 0) scored.push({ id: x.d.id, raw: s, why: 'Matched ' + [...why].slice(0, 4).join(', '), hop: 0 });
-    }
-    if (explorer) for (const r of scored) r.raw *= .6 + .8 * Explorers.fit(explorer, Catalog.get(r.id));
-    scored.sort((a, b) => b.raw - a.raw);
-    const top = scored[0]?.raw || 1; scored.forEach(r => { r.score = r.raw / top; delete r.raw; });
-    onStage(2); await this.pace(550);
-    const direct = scored.filter(r => r.score >= .42).slice(0, 12), taken = new Set(direct.map(r => r.id));
-    const adjacent = scored.filter(r => !taken.has(r.id) && r.score >= .15).slice(0, 12); adjacent.forEach(r => taken.add(r.id));
+    onStage(0); await this.pace(300); onStage(1); const { hits, units, fixed, topics } = Finder.find(text); await this.pace(350);
+    if (explorer) { for (const h of hits) h.rank *= .6 + .8 * Explorers.fit(explorer, Catalog.get(h.id)); hits.sort((a, b) => b.rank - a.rank); }
+    const top = hits[0]?.rank || 1, list = hits.map(h => ({ id: h.id, score: clamp(h.rank / top, 0, 1), fit: h.fit, why: h.why, hop: 0 }));
+    onStage(2); await this.pace(250);
+    const direct = list.filter(r => r.fit >= .5).slice(0, 24), taken = new Set(direct.map(r => r.id)), adjacent = list.filter(r => !taken.has(r.id) && r.fit >= .16).slice(0, 12); adjacent.forEach(r => taken.add(r.id));
     const onward = []; let frontier = direct;
     for (let hop = 1; hop < depth; hop++) {
       const next = [];
       for (const r of frontier) for (const n of Catalog.near(r.id)) if (!taken.has(n.id)) { taken.add(n.id); next.push({ id: n.id, score: r.score * .62, hop, why: `Connected to ${Catalog.get(r.id).name}` }); }
       onward.push(...next); frontier = next;
     }
-    return this.wrap({ words, tags, direct, adjacent, onward });
+    return this.wrap({ words: units.filter(u => !u.soft).map(u => u.word), tags: [...new Set(topics.flatMap(t => t.tags))], direct, adjacent, onward, fixed, also: Finder.also(topics) });
   }
 
   async scoreDiscovery(d) { return this.wrap({ combined: Catalog.combined(d), estimate: true, parts: Object.fromEntries(Catalog.scoreKeys.map(([k]) => [k, d[k]])) }); }
@@ -3843,7 +4914,7 @@ class DemoEngine extends ExplorationEngine {
 /* The curiosity engine, report writer and three-way generator of the demonstration engine.
    All of it is templates filled with facts from the catalogue. The interface labels it that way. */
 Object.assign(DemoEngine.prototype, {
-  noun(t) { return ({ 'web-history': 'the early web', personal: 'private obsessions', archive: 'archives', visual: 'pictures', 'single-subject': 'narrow obsessions', 'net-art': 'net art', 'cold-war': 'the Cold War', 'open-source': 'shared source code', community: 'volunteer communities', slow: 'slowness', live: 'live broadcasts', esoteric: 'deliberate difficulty', 'tiny-code': 'tiny programs', obsolete: 'dead technology', unfinished: 'unfinished work', infinite: 'endless things', underground: 'underground places', numbers: 'number collecting', humour: 'jokes', mystery: 'unsolved puzzles', places: 'overlooked places', research: 'independent research', interactive: 'things you can touch', history: 'forgotten history', simulation: 'simulated worlds', retro: 'old interfaces', experimental: 'experiments in form', radio: 'radio', bbs: 'bulletin boards', language: 'language', theory: 'pure theory', 'browser-based': 'browser instruments', generative: 'generative art', shortwave: 'shortwave radio', emulation: 'emulation', ascii: 'ASCII art' })[t] || t.replace(/-/g, ' '); },
+  noun(t) { return ({ 'web-history': 'the early web', scary: 'frightening stories', unsolved: 'unsolved cases', victorian: 'the Victorians', relaxing: 'quiet things', learn: 'learning from scratch', medieval: 'the Middle Ages', personal: 'private obsessions', archive: 'archives', visual: 'pictures', 'single-subject': 'narrow obsessions', 'net-art': 'net art', 'cold-war': 'the Cold War', 'open-source': 'shared source code', community: 'volunteer communities', slow: 'slowness', live: 'live broadcasts', esoteric: 'deliberate difficulty', 'tiny-code': 'tiny programs', obsolete: 'dead technology', unfinished: 'unfinished work', infinite: 'endless things', underground: 'underground places', numbers: 'number collecting', humour: 'jokes', mystery: 'unsolved puzzles', places: 'overlooked places', research: 'independent research', interactive: 'things you can touch', history: 'forgotten history', simulation: 'simulated worlds', retro: 'old interfaces', experimental: 'experiments in form', radio: 'radio', bbs: 'bulletin boards', language: 'language', theory: 'pure theory', 'browser-based': 'browser instruments', generative: 'generative art', shortwave: 'shortwave radio', emulation: 'emulation', ascii: 'ASCII art' })[t] || t.replace(/-/g, ' '); },
   async generateQuestions({ count = 1, explorer = null } = {}) {
     await this.pace(500);
     const s = store.data, out = [], have = new Set(s.questions.map(q => q.subject)), refused = new Set(s.questions.filter(q => q.status === 'rejected').flatMap(q => q.tags));
@@ -3916,7 +4987,7 @@ class RemoteEngine extends ExplorationEngine {
       case 'discoverWebsites': { const picks = once(sites(o.picks)).map(i => ({ id: i.id, lift: num(i.lift, 0, 99, 1) })); return picks.length ? { picks, size: num(o.size, 1, 1e9, Catalog.all.length), exhausted: o.exhausted === true, wild: o.wild === true } : bad(); }
       case 'analyzeWebsite': return { id: has(o.id) ? o.id : params[0], facts: strs(o.facts, 8) };
       case 'exploreLinks': { const skip = new Set(params[1]?.exclude || []); return Array.isArray(x) ? once(sites(x)).filter(i => i.id !== params[0] && !skip.has(i.id)).map(i => ({ id: i.id, reason: str(i.reason) || 'Suggested by your server', status: Relations.status(params[0], i.id) })) : bad(); }
-      case 'researchTopic': return isObj(x) ? { words: strs(o.words, 12), tags: strs(o.tags, 12).filter(t => Catalog.tagCount.has(t)), direct: hits(o.direct), adjacent: hits(o.adjacent), onward: hits(o.onward) } : bad();
+      case 'researchTopic': return isObj(x) ? { words: strs(o.words, 12), tags: strs(o.tags, 12).filter(t => Catalog.tagCount.has(t)), direct: hits(o.direct), adjacent: hits(o.adjacent), onward: hits(o.onward), fixed: str(o.fixed, 200), also: strs(o.also, 8) } : bad();
       case 'extractRelationships': return Array.isArray(x) ? list(x).filter(l => has(l.a) && has(l.b) && l.a !== l.b).map(rel).map(l => ({ ...l, reason: l.text })) : bad();
       case 'recommend': { const l = Array.isArray(x) ? once(sites(x)).map(i => ({ id: i.id, wild: i.wild === true })) : []; return l.length ? l : bad(); }
       case 'generateReport': return str(o.intro) || list(o.sections).length ? { intro: str(o.intro, 4000), sections: list(o.sections).slice(0, 12).map(s => ({ h: str(s.h, 160), p: strs2(s.p) })) } : bad();
@@ -4097,7 +5168,7 @@ const Palette = {
   pages: () => NAV.flatMap(g => g[1]).map(([route, name]) => ({ route, name })),
   open() { const p = $('#palette'); if (p.open) return; $('#modal').open && $('#modal').close(); p.showModal(); $('#q').value = ''; this.update(); },
   update() {
-    const q = $('#q').value.trim(), hits = Catalog.search(q), low = q.toLowerCase();
+    const q = $('#q').value.trim(), low = q.toLowerCase(), plain = Catalog.search(q), hits = q ? [...new Set([...plain.filter(d => d.name.toLowerCase().includes(low)), ...plain.filter(d => store.data.notes[d.id]?.toLowerCase().includes(low)), ...Finder.find(q, { partial: true }).hits.filter(h => h.fit >= .5).map(h => Catalog.get(h.id)), ...plain])] : [];
     const pages = q ? this.pages().filter(p => p.name.toLowerCase().includes(low)).slice(0, 3) : [];
     this.list = [...hits.slice(0, 40).map(d => ({ d })), ...pages.map(p => ({ p }))];
     if (hits.length && pages.length && pages[0].name.toLowerCase().startsWith(low)) this.list = [{ p: pages[0] }, ...this.list.filter(x => x.p !== pages[0])];
@@ -4155,14 +5226,15 @@ const item = (d, extra, right) => html`<li class="item">${Signature.draw(d)}<div
 /* Information about a site, shown beside whatever page you are on. */
 const Peek = {
   id: null, trail: [], from: null, link: '',
-  open(id, from) { const box = $('#peek'), inside = from && box.contains(from); if (inside) this.trail.push(this.id); else { this.trail = []; this.from = from; this.link = from?.getAttribute('href'); } this.id = id; store.find(id); this.draw(true); App.chrome(); },
+  open(id, from) { const box = $('#peek'), inside = from && box.contains(from); if (inside) this.trail.push(this.id); else { this.trail = []; this.from = from; this.link = from?.getAttribute('href'); this.nth = Math.max(0, this.copies().indexOf(from)); } this.id = id; store.find(id); this.draw(true); App.chrome(); },
   draw(fresh) {
     const box = $('#peek'), d = this.id && Catalog.get(this.id); if (!d) return this.close();
     const a = box.contains(document.activeElement) && document.activeElement.dataset.act; box.innerHTML = Views.peek(d, Catalog.get(this.trail.at(-1))); box.classList.add('open');
     if (fresh) { box.scrollTop = 0; $('#peekt').focus({ preventScroll: true }); } else if (a) $(`[data-act="${a}"]`, box)?.focus({ preventScroll: true });
   },
+  copies() { return this.link ? [...document.querySelectorAll(`#main a[href="${this.link}"]`)] : []; }, /* a page can list one site twice */
   back() { this.id = this.trail.pop(); this.draw(true); },
-  close(focus) { const box = $('#peek'); if (!box.classList.contains('open')) return; box.classList.remove('open'); this.id = null; this.trail = []; box.innerHTML = ''; if (focus) (this.from?.isConnected ? this.from : $(`#main a[href="${this.link}"]`) || $('#main')).focus({ preventScroll: true }); this.from = null; }
+  close(focus) { const box = $('#peek'); if (!box.classList.contains('open')) return; box.classList.remove('open'); this.id = null; this.trail = []; box.innerHTML = ''; if (focus) (this.from?.isConnected ? this.from : this.copies()[this.nth] || $('#main')).focus({ preventScroll: true }); this.from = null; }
 };
 
 /* ---------- 11. Burrow: the rabbit-hole tree ---------- */
@@ -4225,7 +5297,7 @@ const Marker = {
   star: n => (c, x, y, r) => { for (let i = 0; i < n * 2; i++) { const a = -Math.PI / 2 + i / n * Math.PI, q = i % 2 ? r * .48 : r * 1.2; c[i ? 'lineTo' : 'moveTo'](x + Math.cos(a) * q, y + Math.sin(a) * q); } c.closePath(); },
   shapes: null,
   path(c, cat, x, y, r) {
-    this.shapes ||= { 'Archives': this.poly(4, Math.PI / 4, 1.15), 'Computing history': this.poly(6), 'Mathematics': this.poly(3, -Math.PI / 2, 1.2), 'Net art': this.star(4), 'Oddly specific': this.poly(5, -Math.PI / 2, 1.08), 'Places & architecture': (c, x, y, r) => { c.moveTo(x - r, y + r * .9); c.lineTo(x - r, y - r * .2); c.lineTo(x, y - r * 1.1); c.lineTo(x + r, y - r * .2); c.lineTo(x + r, y + r * .9); c.closePath(); }, 'Programming': this.poly(4, 0, 1.2), 'Science': this.star(6), 'Small web': (c, x, y, r) => { c.moveTo(x + r, y); c.arc(x, y, r, 0, 6.2832); }, 'Sound & radio': (c, x, y, r) => { c.moveTo(x - r, y + r * .5); c.arc(x, y + r * .5, r, Math.PI, 0); c.closePath(); }, 'Toys & tools': (c, x, y, r) => { const t = r * .4; for (const [i, [a, b]] of [[-t, -r], [t, -r], [t, -t], [r, -t], [r, t], [t, t], [t, r], [-t, r], [-t, t], [-r, t], [-r, -t], [-t, -t]].entries()) c[i ? 'lineTo' : 'moveTo'](x + a, y + b); c.closePath(); }, 'Language & type': this.poly(3, Math.PI / 2, 1.2) };
+    this.shapes ||= { 'Archives': this.poly(4, Math.PI / 4, 1.15), 'Computing history': this.poly(6), 'Mathematics': this.poly(3, -Math.PI / 2, 1.2), 'Net art': this.star(4), 'Oddly specific': this.poly(5, -Math.PI / 2, 1.08), 'Places & architecture': (c, x, y, r) => { c.moveTo(x - r, y + r * .9); c.lineTo(x - r, y - r * .2); c.lineTo(x, y - r * 1.1); c.lineTo(x + r, y - r * .2); c.lineTo(x + r, y + r * .9); c.closePath(); }, 'Programming': this.poly(4, 0, 1.2), 'Science': this.star(6), 'Small web': (c, x, y, r) => { c.moveTo(x + r, y); c.arc(x, y, r, 0, 6.2832); }, 'Sound & radio': (c, x, y, r) => { c.moveTo(x - r, y + r * .5); c.arc(x, y + r * .5, r, Math.PI, 0); c.closePath(); }, 'Toys & tools': (c, x, y, r) => { const t = r * .4; for (const [i, [a, b]] of [[-t, -r], [t, -r], [t, -t], [r, -t], [r, t], [t, t], [t, r], [-t, r], [-t, t], [-r, t], [-r, -t], [-t, -t]].entries()) c[i ? 'lineTo' : 'moveTo'](x + a, y + b); c.closePath(); }, 'Language & type': this.poly(3, Math.PI / 2, 1.2), 'Crime & mystery': (c, x, y, r) => { c.moveTo(x - r, y - r); c.lineTo(x + r, y - r); c.lineTo(x - r, y + r); c.lineTo(x + r, y + r); c.closePath(); }, 'History & myth': (c, x, y, r) => { c.moveTo(x - r * .55, y - r * 1.1); c.lineTo(x + r * .55, y - r * 1.1); c.lineTo(x + r * .55, y + r * 1.1); c.lineTo(x - r * .55, y + r * 1.1); c.closePath(); }, 'Nature & animals': (c, x, y, r) => { c.moveTo(x, y - r * 1.25); c.lineTo(x + r * .75, y); c.lineTo(x, y + r * 1.25); c.lineTo(x - r * .75, y); c.closePath(); } };
     (this.shapes[cat] || this.shapes['Small web'])(c, x, y, r);
   },
   svg(cat) { let d = ''; const c = { moveTo: (x, y) => { d += `M${x.toFixed(1)} ${y.toFixed(1)}`; }, lineTo: (x, y) => { d += `L${x.toFixed(1)} ${y.toFixed(1)}`; }, closePath: () => { d += 'Z'; }, arc: (x, y, r, a) => { d += a ? `M${x - r} ${y}A${r} ${r} 0 0 1 ${x + r} ${y}` : `M${x - r} ${y}A${r} ${r} 0 1 0 ${x + r} ${y}A${r} ${r} 0 1 0 ${x - r} ${y}`; } }; this.path(c, cat, 8, 8, 5); return new Safe(`<svg class="mk" viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`); }
@@ -4259,7 +5331,7 @@ const Galaxy = {
   },
   forget() { this.pos = null; this.job = null; if (this.sel && !Catalog.get(this.sel)) this.sel = this.route = this.from = null; },
   shown(d) { return (!this.cat || d.category === this.cat) && (!(this.only || this.atlas) || store.data.found[d.id]); },
-  fit() { const cv = $('#map'); if (!cv) return; const k = Math.min(cv.clientWidth / 1400, cv.clientHeight / 960); this.base = k; this.view = { k, x: cv.clientWidth / 2 - 650 * k, y: cv.clientHeight / 2 - 440 * k }; this.paint(); },
+  fit() { const cv = $('#map'); if (!cv) return; let l = 0, r = 1300, t = 0, b = 880; const all = this.pos ? [...(this.pos.values?.() || Object.values(this.pos))].filter(p => p && isFinite(p.x)) : []; if (all.length) { const X = all.map(p => p.x), Y = all.map(p => p.y); l = Math.min(...X); r = Math.max(...X); t = Math.min(...Y); b = Math.max(...Y); } const k = Math.min(cv.clientWidth / (r - l + 90), cv.clientHeight / (b - t + 110), 1.4); this.base = k; this.view = { k, x: cv.clientWidth / 2 - (l + r) / 2 * k, y: cv.clientHeight / 2 - (t + b) / 2 * k + 8 }; this.paint(); },
   radius(d) { const v = this.size === 'links' ? 40 + Catalog.links.get(d.id).size * 6 : d[this.size]; return clamp(2.6 + (v - 45) / 9, 2.4, 9.5); },
   paint() { if (!this.frame) this.frame = requestAnimationFrame(() => { this.frame = 0; this.draw(); }); },
   draw() {
@@ -4343,7 +5415,7 @@ const Radar = {
   dial(w, h) {
     const R = Math.min(w, h) / 2 - 30, X = w / 2, Y = h / 2, dpr = Math.min(devicePixelRatio || 1, 2); this.geo = { R, X, Y }; const mk = () => { const o = document.createElement('canvas'); o.width = w * dpr; o.height = h * dpr; const c = o.getContext('2d'); c.scale(dpr, dpr); return [o, c]; };
     const [a, c] = mk(); c.strokeStyle = INK.line; for (const q of [.25, .5, .75, 1]) { c.beginPath(); c.arc(X, Y, R * q, 0, 6.2832); c.stroke(); }
-    const cats = Catalog.categories; c.font = '12px "Spline Sans Mono",monospace'; c.fillStyle = INK.dim; cats.forEach((name, i) => { const t = i / cats.length * 6.2832, m = (i + .5) / cats.length * 6.2832; c.beginPath(); c.moveTo(X + Math.cos(t) * R * .06, Y + Math.sin(t) * R * .06); c.lineTo(X + Math.cos(t) * R, Y + Math.sin(t) * R); c.stroke(); if (R > 170) { c.save(); c.translate(X + Math.cos(m) * (R + 13), Y + Math.sin(m) * (R + 13)); c.rotate(m + (Math.sin(m) > 0 ? -Math.PI / 2 : Math.PI / 2)); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(name, 0, 0); c.restore(); } });
+    const cats = Catalog.categories; c.font = '12px "Spline Sans Mono",monospace'; c.fillStyle = INK.dim; cats.forEach((name, i) => { const t = i / cats.length * 6.2832, m = (i + .5) / cats.length * 6.2832; c.beginPath(); c.moveTo(X + Math.cos(t) * R * .06, Y + Math.sin(t) * R * .06); c.lineTo(X + Math.cos(t) * R, Y + Math.sin(t) * R); c.stroke(); if (R > 170) { c.save(); c.translate(X + Math.cos(m) * (R + 13), Y + Math.sin(m) * (R + 13)); c.rotate(m + (Math.sin(m) > 0 ? -Math.PI / 2 : Math.PI / 2)); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(c.measureText(name).width > (R + 13) * 6.2832 / cats.length - 10 ? name.split(' & ')[0].split(' ')[0] : name, 0, 0); c.restore(); } });
     for (let i = 0; i < 180; i++) { const t = i / 180 * 6.2832, l = i % 15 ? 3 : 7; c.beginPath(); c.moveTo(X + Math.cos(t) * R, Y + Math.sin(t) * R); c.lineTo(X + Math.cos(t) * (R - l), Y + Math.sin(t) * (R - l)); c.stroke(); }
     const o = document.createElement('canvas'), s = Math.ceil(R); o.width = o.height = s * 2; const k = o.getContext('2d'); k.translate(s, s); for (let i = 0; i < 46; i++) { k.beginPath(); k.moveTo(0, 0); k.arc(0, 0, R, -(i + 1) * .024, -i * .024 + .002); k.closePath(); k.fillStyle = `rgba(227,154,168,${(.17 * (1 - i / 46) ** 1.6).toFixed(3)})`; k.fill(); } k.strokeStyle = 'rgba(227,154,168,.75)'; k.beginPath(); k.moveTo(0, 0); k.lineTo(R, 0); k.stroke();
     this.back = a; this.sweep = o; this.key = w + 'x' + h;
@@ -4382,7 +5454,7 @@ const NAV = [
 const GUIDE = {
   daily: ['Five new sites every day', 'Five unusual websites chosen for today, with the whole catalogue underneath.', ['Click any site to read about it.', 'Press Open website to go there.', 'Scroll down to browse and filter everything.']],
   random: ['One surprise at a time', 'Press the hole and get one website you have probably never seen.', ['Press the big hole.', 'Read why it was picked.', 'Open it, or draw another.']],
-  topic: ['Type something you like', 'Tell it what you are curious about and it finds matching sites, then more connected to those.', ['Type a subject, such as old maps.', 'Look through the closest matches.', 'Click one to read about it.']],
+  topic: ['Type something you like', 'Tell it what you are curious about and it finds matching sites, then more connected to those.', ['Type a subject in your own words. Typing mistakes are fine.', 'Look through the closest matches.', 'Click one to read about it.']],
   gems: ['The best of the hard to find', 'The sites that score highest for being both little known and interesting.', ['Click any card to read about it.', 'Use the ribbon in its corner to bookmark it.']],
   holes: ['Follow one site to the next', 'Start at one website and keep stepping to the ones connected with it. Your path is drawn as you go.', ['Choose a starting point below.', 'Click any site on the drawing to go further.', 'Save the trail if you like where it went.']],
   dig: ['', 'This drawing is your trail. Each box is a website, and lines join sites that have something in common.', ['Click a box to see its connections.', 'Read about it in the panel beside the drawing.', 'Press Save rabbit hole to keep the trail.']],
@@ -4456,7 +5528,7 @@ const Views = {
     <section class="lead" aria-label="Lead discovery">${Signature.draw(lead)}<div><h2><a href="#/site/${lead.id}">${lead.name}</a></h2><p class="d">${lead.description}</p><p class="why">${lead.whyInteresting}</p><div class="row">${outLink(lead)}<a class="btn" href="#/dig/${lead.id}">Follow the rabbit hole</a>${bookmarkBtn(lead)}</div></div></section>
     <div class="four">${four.map(d => html`<a href="#/site/${d.id}">${Signature.draw(d)}<div><b>${d.name}</b><span>${d.description}</span></div></a>`)}</div>
     ${Views.briefing([lead, ...four])}
-    <section class="sec"><h2>The catalogue</h2><p>${DISCOVERIES.length} real websites and projects${Catalog.all.length > DISCOVERIES.length && `, plus ${Catalog.all.length - DISCOVERIES.length} of your own`}, every link checked on ${LINKS_CHECKED}. Scores are estimates, not measurements. <a class="link" href="#/add">Add a website of your own</a>.</p>${Views.feed()}</section>`;
+    <section class="sec"><h2>The catalogue</h2><p>${DISCOVERIES.length} real websites and projects${Catalog.all.length > DISCOVERIES.length && `, plus ${Catalog.all.length - DISCOVERIES.length} of your own`}, every link checked in ${CHECKED_WHEN}. Scores are estimates, not measurements. <a class="link" href="#/add">Add a website of your own</a>.</p>${Views.feed()}</section>`;
   },
   feed() {
     const p = store.data.prefs;
@@ -4504,7 +5576,7 @@ const Views = {
       <section><h2>Related subjects</h2><div class="tags">${d.tags.map(tagLink)}</div></section>
       <section><h2>Your notes</h2><label class="sr" for="note">Notes on ${d.name}</label><textarea id="note" data-input="note" data-id="${d.id}" maxlength="20000" placeholder="Anything you want to remember. Notes are searchable.">${s.notes[d.id] || ''}</textarea></section></div>
       <aside>${Signature.draw(d)}<div><div class="gaugeset">${Catalog.scoreKeys.map(([k, l, t]) => html`<div title="${t}"><span>${l}</span><b>${d[k]}</b><i><u style="width:${d[k]}%"></u></i></div>`)}<div class="total"><span>Combined</span><b>${Catalog.combined(d)}</b><i><u style="width:${Catalog.combined(d)}%"></u></i></div></div><p class="dim" style="font-size:14px;margin-top:10px">${d.verified ? 'Editorial estimates' : 'Your own estimates'}, not measurements. <a class="link" href="#/preferences">Change the weighting</a></p>
-      <dl class="facts"><div><dt>Category</dt><dd>${d.category}</dd></div><div><dt>Discovered</dt><dd>${s.found[d.id] ? fmtDate(s.found[d.id]) : 'Just now'}</dd></div><div><dt>Visited</dt><dd>${s.visited[d.id] ? fmtDate(s.visited[d.id]) : 'Not yet'}</dd></div><div><dt>Link last checked</dt><dd>${d.verified ? LINKS_CHECKED : 'Unverified'}</dd></div>${Relations.who(d.id).map(w => html`<div><dt>${w.type === 'person' ? 'Maker' : 'Organisation'}</dt><dd>${w.name}</dd></div>`)}${ERAS[d.id] && html`<div><dt>Belongs to</dt><dd>${ERAS[d.id] < 1900 ? 'about ' : ''}${ERAS[d.id]}</dd></div>`}${STATES[d.id] && html`<div><dt>State</dt><dd>${STATES[d.id][0]}</dd></div>`}</dl>${!d.verified && html`<a class="btn sm" href="#/add/${d.id}" style="margin-top:14px">Edit this entry</a>`}
+      <dl class="facts"><div><dt>Category</dt><dd>${d.category}</dd></div><div><dt>Discovered</dt><dd>${s.found[d.id] ? fmtDate(s.found[d.id]) : 'Just now'}</dd></div><div><dt>Visited</dt><dd>${s.visited[d.id] ? fmtDate(s.visited[d.id]) : 'Not yet'}</dd></div><div><dt>Link last checked</dt><dd>${d.verified ? d.checked || LINKS_CHECKED : 'Unverified'}</dd></div>${Relations.who(d.id).map(w => html`<div><dt>${w.type === 'person' ? 'Maker' : 'Organisation'}</dt><dd>${w.name}</dd></div>`)}${ERAS[d.id] && html`<div><dt>Belongs to</dt><dd>${ERAS[d.id] < 1900 ? 'about ' : ''}${ERAS[d.id]}</dd></div>`}${STATES[d.id] && html`<div><dt>State</dt><dd>${STATES[d.id][0]}</dd></div>`}</dl>${!d.verified && html`<a class="btn sm" href="#/add/${d.id}" style="margin-top:14px">Edit this entry</a>`}
       <h2 style="font-size:17px;margin:26px 0 10px">Collections</h2><div class="tags">${inC.map(c => html`<button class="tag" data-act="inCollection" data-id="${d.id}" data-c="${c.id}" aria-pressed="${String(c.items.includes(d.id))}">${c.name}</button>`)}<button class="tag" data-act="newCollection" data-id="${d.id}">+ new collection</button></div></div></aside></div>`;
   },
   site(id) { const d = Catalog.get(id); if (!d) return Views.missing(); store.find(id); return Views.dossier(d); },
@@ -4512,22 +5584,22 @@ const Views = {
 
   /* Explore */
   topic(q) {
-    const ex = ['Forgotten programming languages', 'Experimental architecture', 'Obscure mathematical visualizations', 'Independent internet radio', 'Historical computing', 'Digital preservation', 'Strange scientific experiments'], t = ui.topic;
+    const t = ui.topic;
     let body = '';
     if (q && (!t || t.q !== q)) { ui.topic = { q, stage: 0 }; setTimeout(() => App.research(q)); }
     const cur = ui.topic;
     if (q && cur.error) body = html`<div class="err" style="margin-top:34px"><h2>The search failed</h2><p class="mid">${cur.error}</p><p style="margin-top:12px"><button class="btn" data-act="retryTopic">Try again</button></p></div>`;
     else if (q && !cur.data) body = html`<ol class="stages" id="stages" role="status">${['Reading the subject', `Matching against ${Catalog.all.length} local entries`, 'Following connections outward'].map((s, i) => html`<li class="${i < cur.stage ? 'ok' : i === cur.stage ? 'on' : ''}">${s}</li>`)}</ol>`;
     else if (q) {
-      const { direct, adjacent, onward, words, tags } = cur.data, enc = encodeURIComponent(q);
-      const outside = html`<section class="sec"><h2>Beyond this catalogue</h2><p>These search real, independent indexes of the small web. They open in a new tab and send them your subject.</p><div class="row"><a class="btn" target="_blank" rel="noopener noreferrer" href="https://marginalia-search.com/search?query=${enc}">Ask Marginalia</a><a class="btn" target="_blank" rel="noopener noreferrer" href="https://wiby.me/?q=${enc}">Ask Wiby</a></div></section>`;
-      const group = (title, text, l) => l.length > 0 && html`<section class="sec"><h2>${title}</h2><p>${text}</p><ul class="list">${l.map(r => { const d = Catalog.get(r.id); return item(d, html`${d.description} <span class="dim">${r.why}.</span>`, html`<span class="mono dim" title="Relative match strength">${Math.round(r.score * 100)}%</span>${markBtn(d)}`); })}</ul></section>`;
-      body = direct.length ? html`<div class="row" style="margin:26px 0 0">${DEMO()}<button class="btn sm" data-act="topicExpedition">Turn into an expedition</button></div><p class="dim mono" style="margin-top:14px">Looked for: ${[...new Set([...words, ...tags])].join(', ')}</p>
-        ${group('Closest matches', 'Sites whose name, tags or description fit the subject best.', direct)}${group('Around the edges', 'Weaker matches that share some of the vocabulary.', adjacent)}${group('One step further', 'No match at all, but connected to something above. Often the best part.', onward.slice(0, 12))}${outside}`
-        : html`<div style="margin-top:34px">${empty('No trace of that here', `The local catalogue has ${Catalog.all.length} sites and none of them match "${q}". Try a broader word, or ask an independent search engine below.`)}</div>${outside}`;
+      const { direct, adjacent, onward, fixed, also } = cur.data, enc = encodeURIComponent(q);
+      const outside = html`<section class="sec"><h2>Not what you wanted? Search further</h2><p>This page only searches our ${Catalog.all.length} hand-picked sites. These buttons send your words to a real search engine, in a new tab.</p><div class="row"><a class="btn" target="_blank" rel="noopener noreferrer" href="https://duckduckgo.com/?q=${enc}">Search the whole web</a><a class="btn" target="_blank" rel="noopener noreferrer" href="https://marginalia-search.com/search?query=${enc}">Small websites only (Marginalia)</a><a class="btn" target="_blank" rel="noopener noreferrer" href="https://wiby.me/?q=${enc}">Old-style websites (Wiby)</a></div></section>`;
+      const group = (title, text, l, mark) => l.length > 0 && html`<section class="sec"><h2>${title}</h2><p>${text}</p><ul class="list">${l.map(r => { const d = Catalog.get(r.id); return item(d, html`${d.description} <span class="dim">${r.why}.</span>`, html`${mark && html`<span class="mono dim">${Finder.strength(r.fit ?? r.score)}</span>`}${markBtn(d)}`); })}</ul></section>`;
+      const more = also?.length > 0 && html`<p class="row examples"><span class="mid">You might also like:</span>${also.map(tagLink)}</p>`, note = fixed && html`<p class="fixed" role="status">Showing results for <b>${fixed}</b>. You typed "${q}".</p>`;
+      body = html`<div style="margin-top:26px">${note}${more}</div>${direct.length || adjacent.length ? html`${direct.length ? group('Closest matches', `${plural(direct.length, 'site')} about this. Click any to read more.`, direct, true) : html`<section class="sec"><h2>Nothing exactly about that</h2><p>None of our sites is really about "${q}". The ones below only touch on it.</p></section>`}${group(direct.length ? 'Around the edges' : 'Closest we have', 'Not quite the same subject, but near it.', adjacent, true)}${group('One step further', 'Connected to a site above. Often the best part.', onward.slice(0, 8))}<div class="row" style="margin:30px 0 0"><button class="btn" data-act="topicExpedition">Send an explorer after this subject</button>${DEMO()}</div>`
+        : html`<div style="margin-top:20px">${empty('No trace of that here', `None of our ${Catalog.all.length} sites match "${q}". Try a simpler word, pick a popular subject above, or search further below.`)}</div>`}${outside}`;
     }
-    return html`${head('Topic explorer', 'Name a subject, the stranger the better, and see what the catalogue holds around it.')}<form class="ask" data-submit="topic"><label class="sr" for="tq">Subject</label><input id="tq" type="text" name="q" value="${q || ''}" maxlength="120" required placeholder="A subject you are curious about" autocomplete="off"><button class="btn hot">Explore</button></form>
-    <div class="tags" aria-label="Example subjects">${ex.map(e => html`<a class="tag" href="#/topic/${encodeURIComponent(e)}">${e}</a>`)}</div>${!q && store.data.topics.length > 0 && html`<h2 style="font-size:17px;margin:34px 0 10px">You asked before</h2><div class="tags">${store.data.topics.map(tagLink)}</div>`}${body}`;
+    return html`${head('Topic explorer', 'Type anything you are curious about, in your own words.')}<form class="ask" data-submit="topic"><label class="sr" for="tq">Subject</label><input id="tq" type="text" name="q" value="${q || ''}" maxlength="120" required placeholder="unsolved murders, ghost stories, space…" autocomplete="off"><button class="btn hot">Search</button></form>
+    ${q ? html`<details class="pop"><summary>Popular subjects</summary><div class="tags">${Finder.popular().map(tagLink)}</div></details>` : html`<h2 style="font-size:17px;margin:26px 0 10px">Popular subjects</h2><div class="tags pop">${Finder.popular().map(tagLink)}</div>`}${!q && store.data.topics.length > 0 && html`<h2 style="font-size:17px;margin:34px 0 10px">You asked before</h2><div class="tags">${store.data.topics.map(tagLink)}</div>`}${body}`;
   },
   holes() {
     const { holes, draft } = store.data, starts = Catalog.sort(Catalog.all, 'rabbit').slice(0, 6);
@@ -4658,7 +5730,7 @@ const Views = {
     const ex = Catalog.get('phonetapes');
     return html`${head('About')}<div class="prose"><p style="font-size:20px;color:var(--ink)">RABBIT HOLE is an instrument for finding the parts of the internet that nobody recommends to you.</p><p>It holds ${DISCOVERIES.length} independently made websites, projects, archives and communities, joined by ${Catalog.edges.length} connections. Everything runs in this one page. There is no account, no tracking and no server.</p>
     <h2>Reading the signature</h2><div class="legend">${Signature.draw(ex)}<p>Each site is drawn as a hole seen from above. More rings mean it is harder to stumble across. A more warped shape means a more original project. Ticks on the rim count its connections. The centre lights up once you have discovered it. This one is <a class="link" href="#/site/phonetapes">${ex.name}</a>.</p></div>
-    <h2>What is real, and what is estimated</h2><p>Every entry is a real website. Each address was requested on ${LINKS_CHECKED} and served its own page; candidates that failed, blocked the check or had changed hands were left out. Sites move and disappear, so some links will break over time.</p><p>Descriptions are written for this catalogue. The four scores are editorial estimates, not measurements.</p><p>Connections come in three kinds, and the interface always says which. ${relTag('verified')} means one page was seen linking to the other when the addresses were checked; there are ${Catalog.verified.size} of these. ${relTag('documented')} means the same person or organisation is credited on both. ${relTag('suggested')} means a similarity worked out from subjects, dates and themes. A suggestion is an idea, not a fact about the sites.</p><p>The ${OBSERVED_LEADS.length} doors out of the catalogue are real links that were seen on those pages and answered when checked, but nobody has reviewed them.</p>
+    <h2>What is real, and what is estimated</h2><p>Every entry is a real website. Each address was requested in ${CHECKED_WHEN} and served its own page; candidates that failed, blocked the check or had changed hands were left out. Sites move and disappear, so some links will break over time.</p><p>Descriptions are written for this catalogue. The four scores are editorial estimates, not measurements.</p><p>Connections come in three kinds, and the interface always says which. ${relTag('verified')} means one page was seen linking to the other when the addresses were checked; there are ${Catalog.verified.size} of these. ${relTag('documented')} means the same person or organisation is credited on both. ${relTag('suggested')} means a similarity worked out from subjects, dates and themes. A suggestion is an idea, not a fact about the sites.</p><p>The ${OBSERVED_LEADS.length} doors out of the catalogue are real links that were seen on those pages and answered when checked, but nobody has reviewed them.</p>
     <table><tr><th scope="col">Score</th><th scope="col">What it estimates</th></tr>${Catalog.scoreKeys.map(([k, l, t]) => html`<tr><th scope="row">${l}</th><td>${t}.</td></tr>`)}<tr><th scope="row">Combined</th><td>Weighted average of the four. You can change the weights in <a class="link" href="#/preferences">discovery preferences</a>.</td></tr></table>
     <h2>The engine</h2><p>No AI is running. Topic searches, expeditions, questions and reports come from a demonstration engine that matches words, walks connections and fills templates inside the local catalogue. The radar sweep is a simulation. Everything goes through one interface, so a real engine can replace it without changing the pages:</p><pre>discoverWebsites   analyzeWebsite     exploreLinks
 researchTopic      scoreDiscovery     extractRelationships
