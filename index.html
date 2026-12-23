@@ -52,7 +52,7 @@ a.skip:focus{top:12px}
 .side nav{padding:0 10px;flex:1}
 .side nav h2{font:500 12.5px var(--mono);letter-spacing:0;color:var(--dim);padding:9px 0 2px}
 .side nav h2 button{width:100%;padding:3px 10px;display:flex;justify-content:space-between} .side nav h2 button::after{content:"−"} .side nav h2 button[aria-expanded=false]::after{content:"+"} .side nav h2 button:hover{color:var(--ink)}
-.side nav a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:3.5px 10px;color:var(--mid);font-size:15px;border-radius:2px}
+.side nav a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 10px;color:var(--mid);font-size:15px;border-radius:2px}
 .side nav a:hover{color:var(--ink);background:var(--bg2)}
 .side nav a[aria-current]{color:var(--ink);background:var(--bg3);box-shadow:inset 2px 0 var(--ear)}
 .side nav a span{font:12px var(--mono);color:var(--dim)}
@@ -310,6 +310,26 @@ dialog form,dialog .in{padding:22px;display:grid;gap:16px} dialog .row{justify-c
 .bare{grid-template-columns:minmax(0,1fr)!important} .bare .side,.bare .top{display:none} .bare main{max-width:none}
 .reading{max-width:36em;margin:0 auto;font-size:19px;line-height:1.68} .reading.t0{font-size:17px} .reading.t2{font-size:23px} .reading h1{font-size:2.3em;margin:1em 0 .5em} .reading h2{font-size:1.32em;margin:1.8em 0 .4em} .reading p{margin-bottom:.8em;color:#c6c9ce;overflow-wrap:anywhere} .reading .lede{font-size:1.16em;color:var(--ink)} .reading .small{font-size:14px;color:var(--dim);border-top:1px solid var(--line);padding-top:16px;margin-top:50px} .readbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 
+.send{margin-bottom:44px} .send .mid{margin:4px 0 14px} .send .ask{margin-bottom:12px} .send select{width:auto;min-width:180px} .examples{margin:0 0 34px} .send .examples{margin:0}
+/* information panel, page notes, welcome, guide */
+#peek{position:fixed;z-index:35;top:0;right:0;width:min(440px,100vw);height:100vh;height:100dvh;overflow:auto;overscroll-behavior:contain;background:var(--bg2);border-left:1px solid var(--line2);box-shadow:-24px 0 60px rgba(0,0,0,.55);padding:0 26px 40px;visibility:hidden;transform:translateX(24px);opacity:0;transition:transform .2s var(--ease),opacity .15s}
+#peek.open{visibility:visible;transform:none;opacity:1} #peek h2:focus-visible{outline:0}
+.peekbar{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;background:var(--bg2)}
+.peekhead{display:grid;grid-template-columns:92px minmax(0,1fr);gap:20px;align-items:center;margin:8px 0 18px} .peekhead .sig{width:92px;height:92px} .peekhead h2{font-size:27px}
+#peek h3{margin:28px 0 7px} #peek p{color:var(--mid)} #peek .big{font-size:19px;line-height:1.45;color:var(--ink);margin-bottom:18px} #peek .small{font-size:14px;color:var(--dim)}
+.expect{display:grid;gap:13px;margin-bottom:10px} .expect li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;align-items:baseline} .expect b{font-weight:500} .expect span{font-size:14px;color:var(--dim)} .expect i{grid-column:1/-1;grid-row:2;height:3px;background:var(--line)} .expect u{display:block;height:3px;background:var(--mid)}
+.peekmore{margin-top:28px;padding-top:22px;border-top:1px solid var(--line);display:grid;gap:8px;justify-items:start} .peekmore p+.btn{margin-top:10px}
+.tip{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) auto;gap:14px 40px;align-items:start;background:var(--bg2);border-left:2px solid var(--ear);padding:18px 20px;margin:0 0 32px} .tip h2{font-size:17px;margin-bottom:5px} .tip p{color:var(--mid);max-width:52ch}
+.steps{counter-reset:s;display:grid;gap:5px} .steps li{counter-increment:s;display:grid;grid-template-columns:22px 1fr} .steps li::before{content:counter(s);font:13px/1.9 var(--mono);color:var(--ear)}
+.welcome{border-bottom:1px solid var(--line);padding-bottom:44px;margin-bottom:48px} .welcome h1{font-size:clamp(34px,5vw,62px);max-width:17ch;line-height:1.04} .welcome .lede{font-size:20px;color:var(--mid);max-width:56ch;margin:18px 0 34px}
+.ways{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:28px 44px} .ways h2{font-size:20px} .ways p{color:var(--mid);margin:5px 0 14px} .ways .row{flex-wrap:nowrap}
+.guide{margin-bottom:46px} .guide h2{margin-bottom:12px} .guide ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:0 40px} .guide li a{display:block;padding:13px 0;border-top:1px solid var(--line);height:100%} .guide li b{font-weight:500;font-size:17px;display:block} .guide li span{color:var(--mid);font-size:15px} .guide li a:hover b{color:var(--ear)}
+.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:0 40px} .gloss div{padding:9px 0;border-top:1px solid var(--line)} .gloss dt{font-weight:500} .gloss dd{color:var(--mid);font-size:15px}
+#modal h3{margin-bottom:4px} #modal .steps{margin:12px 0 4px} #modal details{border-top:1px solid var(--line);padding:11px 0} #modal summary{cursor:pointer} #modal details>*+*{margin-top:12px}
+.side nav a small{display:block;font-size:13px;line-height:1.35;color:var(--dim)}
+
+@media(max-width:900px){.tip,.ways{grid-template-columns:minmax(0,1fr)} .tip .btn{justify-self:start}}
+@media(max-width:560px){#peek{top:auto;bottom:0;width:100vw;height:86vh;height:86dvh;border-left:0;border-top:1px solid var(--line2);box-shadow:0 -20px 50px rgba(0,0,0,.6);transform:translateY(24px);padding:0 18px 34px}}
 @media(max-width:1080px){.dos{grid-template-columns:1fr}.dos aside{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;border-top:1px solid var(--line);padding-top:24px}.four{grid-template-columns:1fr 1fr}.four a:nth-child(3){border-left:0;padding-left:0}.four a:nth-child(n+3){border-top:1px solid var(--line)}
  .dig,.dig.wide{grid-template-columns:1fr;height:auto}.pane,.chart{height:58vh}.insp{border-left:0;border-top:1px solid var(--line)}.field{grid-template-columns:1fr}.brief,.doors{grid-template-columns:1fr 1fr}.tiles{grid-template-columns:repeat(3,1fr)}.tiles div:nth-child(4){border-left:0;padding-left:0}.radarbox{height:auto}.scope{height:min(92vw,62vh)}.rail ol{display:block}.rail li{display:none}.rail li.on{display:block}}
 @media(max-width:820px){.shell,.shell.folded{grid-template-columns:minmax(0,1fr)}.side,.folded .side{position:fixed;z-index:40;transform:translateX(-101%);visibility:hidden;background:var(--bg)}.nav-open .side{transform:none;visibility:visible}.nav-open .scrim{display:block;position:fixed;inset:0;z-index:30;background:rgba(4,5,6,.7)}.find kbd,.find .long{display:none}
@@ -332,12 +352,13 @@ dialog form,dialog .in{padding:22px;display:grid;gap:16px} dialog .row{justify-c
     <div class="top">
       <button class="icon" data-act="toggleNav" aria-label="Show or hide the sidebar" aria-controls="side" id="navbtn"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4h14M2 9h14M2 14h14"/></svg></button>
       <button class="find" data-act="search" aria-label="Search the catalogue"><span>Search<span class="long"> sites, tags and your notes</span></span><kbd>/</kbd></button>
-      <button class="btn hot" data-act="random" style="margin-left:auto">Random</button>
-      <button class="icon" data-act="help" aria-label="Keyboard shortcuts">?</button>
+      <button class="btn hot" data-act="random" style="margin-left:auto">Random site</button>
+      <button class="btn" data-act="help">Help</button>
     </div>
     <main id="main" tabindex="-1"></main>
   </div>
 </div>
+<aside id="peek" role="dialog" aria-labelledby="peekt"></aside>
 <dialog id="palette" aria-label="Search">
   <input type="text" id="q" role="combobox" aria-expanded="true" aria-controls="hits" aria-autocomplete="list" aria-label="Search sites, descriptions, tags, categories and notes" placeholder="Search sites, tags, notes…" autocomplete="off" spellcheck="false">
   <ul id="hits" role="listbox" aria-label="Results"></ul>
@@ -3378,7 +3399,7 @@ class Store {
   static KEY = 'rabbithole.v1';
   static defaults() {
     return {
-      settings: { density: 'full', motion: 'auto', openVisited: true, keys: true, unseenOnly: true, pull: 35, pace: 'normal', sidebar: true, closed: [], engine: 'demo', endpoint: '', autopilot: false, textSize: 1 },
+      settings: { density: 'full', motion: 'auto', openVisited: true, keys: true, unseenOnly: true, pull: 35, pace: 'normal', sidebar: true, open: ['Start here'], helped: [], welcomed: false, peek: true, engine: 'demo', endpoint: '', autopilot: false, textSize: 1 },
       prefs: { weights: { obscurity: 30, originality: 25, interestingness: 30, rabbitHolePotential: 15 }, cats: {}, tags: [], minObscurity: 0, hideVisited: false, learn: true, wild: 20, blocked: [], since: 0 },
       found: {}, visited: {}, bookmarks: {}, notes: {}, collections: [], holes: [], draft: null, expeditions: [], topics: [],
       skipped: {}, ratings: {}, questions: [], journey: null, journeys: [], trail: [], sites: []
@@ -3409,7 +3430,7 @@ class Store {
     d.settings.motion = oneOf(s.motion, ['auto', 'off'], 'auto');
     d.settings.pace = oneOf(s.pace, ['instant', 'normal', 'slow'], 'normal');
     d.settings.pull = num(s.pull, 0, 100, 35);
-    for (const k of ['openVisited', 'keys', 'unseenOnly', 'sidebar']) if (typeof s[k] === 'boolean') d.settings[k] = s[k];
+    for (const k of ['peek', 'welcomed', 'openVisited', 'keys', 'unseenOnly', 'sidebar']) if (typeof s[k] === 'boolean') d.settings[k] = s[k];
     for (const k in d.prefs.weights) d.prefs.weights[k] = num(p.weights?.[k], 0, 100, d.prefs.weights[k]);
     for (const c of Catalog.categories) if ([0, 2].includes(p.cats?.[c])) d.prefs.cats[c] = p.cats[c];
     d.prefs.tags = Array.isArray(p.tags) ? [...new Set(p.tags.filter(t => Catalog.tagCount.has(t)))] : [];
@@ -3430,7 +3451,7 @@ class Store {
       log: list(e.log).slice(-120).map(l => ({ t: time(l.t), kind: oneOf(l.kind, ['sys', 'keep', 'skip'], 'skip'), msg: str(l.msg, 300) }))
     }));
     /* 2.0 additions. A 1.x save has none of these and passes through untouched. */
-    d.settings.closed = Array.isArray(s.closed) ? s.closed.filter(x => typeof x === 'string').slice(0, 20) : [];
+    for (const k of ['open', 'helped']) if (Array.isArray(s[k])) d.settings[k] = [...new Set(s[k].filter(x => typeof x === 'string'))].slice(0, 40);
     d.settings.engine = oneOf(s.engine, ['demo', 'remote'], 'demo'); d.settings.endpoint = /^https?:\/\//.test(s.endpoint) ? str(s.endpoint, 400) : '';
     d.settings.autopilot = s.autopilot === true; d.settings.textSize = num(s.textSize, 0, 2, 1);
     d.prefs.learn = p.learn !== false; d.prefs.wild = num(p.wild, 5, 60, 20); d.prefs.since = num(p.since, 0, 8e15, 0);
@@ -4120,7 +4141,7 @@ const options = (list, cur) => list.map(([v, l]) => html`<option value="${v}" ${
 const relTag = s => html`<span class="rel ${s}">${Relations.LABEL[s]}</span>`;
 const siteLink = d => html`<a class="link" href="#/site/${d.id}">${d.name}</a>`;
 const bars = (rows, max, unit = '') => html`<ul class="bars">${rows.map(([l, n, href, note]) => html`<li title="${l}: ${n}${unit}${note ? ', ' + note : ''}"><span>${href ? html`<a href="#/${href}">${l}</a>` : l}</span><i><u style="width:${max ? Math.max(n / max * 100, n ? 1.5 : 0) : 0}%"></u></i><b>${n}${unit}</b></li>`)}</ul>`;
-const mini = d => html`<div class="scores" role="group" aria-label="Estimated scores">${[['obscurity', 'obscure'], ['originality', 'original'], ['interestingness', 'interest'], ['rabbitHolePotential', 'burrow']].map(([k, l]) => html`<div><b>${d[k]}</b><i><u style="width:${d[k]}%"></u></i>${l}</div>`)}</div>`;
+const mini = d => html`<div class="scores" role="group" aria-label="Estimated scores">${[['obscurity', 'obscure'], ['originality', 'original'], ['interestingness', 'interest'], ['rabbitHolePotential', 'depth']].map(([k, l]) => html`<div title="${SCORE[k][0]}"><b>${d[k]}</b><i><u style="width:${d[k]}%"></u></i>${l}</div>`)}</div>`;
 const card = d => {
   const f = store.data.found[d.id], v = store.data.visited[d.id];
   return html`<article class="card"><header>${Signature.draw(d)}<div><h3><a href="#/site/${d.id}">${d.name}</a></h3><span class="host mono">${hostOf(d.url)}</span></div>${markBtn(d)}</header>
@@ -4130,6 +4151,19 @@ const card = d => {
   <div class="foot mono"><span>${d.category}</span><span>${!d.verified ? 'Unverified' : v ? 'Visited ' + fmtDate(v) : f ? 'Found ' + fmtDate(f) : 'Undiscovered'}</span></div></footer></article>`;
 };
 const item = (d, extra, right) => html`<li class="item">${Signature.draw(d)}<div><a href="#/site/${d.id}"><b>${d.name}</b></a> <span class="mono dim">${d.category}</span><p>${extra || d.description}</p></div><div class="r">${right}</div></li>`;
+
+/* Information about a site, shown beside whatever page you are on. */
+const Peek = {
+  id: null, trail: [], from: null, link: '',
+  open(id, from) { const box = $('#peek'), inside = from && box.contains(from); if (inside) this.trail.push(this.id); else { this.trail = []; this.from = from; this.link = from?.getAttribute('href'); } this.id = id; store.find(id); this.draw(true); App.chrome(); },
+  draw(fresh) {
+    const box = $('#peek'), d = this.id && Catalog.get(this.id); if (!d) return this.close();
+    const a = box.contains(document.activeElement) && document.activeElement.dataset.act; box.innerHTML = Views.peek(d, Catalog.get(this.trail.at(-1))); box.classList.add('open');
+    if (fresh) { box.scrollTop = 0; $('#peekt').focus({ preventScroll: true }); } else if (a) $(`[data-act="${a}"]`, box)?.focus({ preventScroll: true });
+  },
+  back() { this.id = this.trail.pop(); this.draw(true); },
+  close(focus) { const box = $('#peek'); if (!box.classList.contains('open')) return; box.classList.remove('open'); this.id = null; this.trail = []; box.innerHTML = ''; if (focus) (this.from?.isConnected ? this.from : $(`#main a[href="${this.link}"]`) || $('#main')).focus({ preventScroll: true }); this.from = null; }
+};
 
 /* ---------- 11. Burrow: the rabbit-hole tree ---------- */
 const Burrow = {
@@ -4338,23 +4372,87 @@ const Radar = {
 
 /* ---------- 13. Views: each returns markup; optional `after` functions attach behaviour ---------- */
 const NAV = [
-  ['Discover', [['daily', 'Daily briefing'], ['radar', 'Discovery radar'], ['random', 'Random discovery'], ['modes', 'Discovery modes'], ['gems', 'Hidden gems'], ['forgotten', 'Forgotten internet'], ['recent', 'Recently discovered']]],
-  ['Explore', [['explorers', 'Explorers'], ['expeditions', 'Expeditions'], ['curiosity', 'Curiosity engine'], ['topic', 'Topic explorer'], ['connect', 'Connection engine'], ['generator', 'Rabbit hole generator']]],
-  ['Journeys', [['holes', 'Rabbit holes'], ['link', 'One-link challenge'], ['timeline', 'Timeline']]],
+  ['Start here', [['daily', "Today's finds"], ['random', 'Random discovery'], ['topic', 'Topic explorer'], ['gems', 'Hidden gems'], ['holes', 'Rabbit holes'], ['bookmarks', 'Bookmarks'], ['guide', 'What can I do here?']]],
+  ['More ways to explore', [['modes', 'Discovery modes'], ['radar', 'Discovery radar'], ['expeditions', 'Expeditions'], ['explorers', 'Explorers'], ['curiosity', 'Curiosity engine'], ['generator', 'Rabbit hole generator'], ['link', 'One-link challenge'], ['connect', 'Connection engine'], ['forgotten', 'Forgotten internet']]],
   ['Maps', [['map', 'Internet galaxy'], ['atlas', 'Discovery map']]],
-  ['Library', [['bookmarks', 'Bookmarks'], ['visited', 'Visited websites'], ['collections', 'Collections'], ['stats', 'Statistics']]],
-  ['System', [['settings', 'Exploration settings'], ['preferences', 'Taste and preferences'], ['about', 'About']]]
+  ['Your activity', [['recent', 'Recently discovered'], ['visited', 'Visited websites'], ['collections', 'Collections'], ['timeline', 'Timeline'], ['stats', 'Statistics']]],
+  ['Settings', [['preferences', 'Taste and preferences'], ['settings', 'Exploration settings'], ['about', 'About']]]
 ];
+/* Plain-language help. route: [menu hint, what the page is, steps]. Used by the menu, the note on each page, the help window and the guide. */
+const GUIDE = {
+  daily: ['Five new sites every day', 'Five unusual websites chosen for today, with the whole catalogue underneath.', ['Click any site to read about it.', 'Press Open website to go there.', 'Scroll down to browse and filter everything.']],
+  random: ['One surprise at a time', 'Press the hole and get one website you have probably never seen.', ['Press the big hole.', 'Read why it was picked.', 'Open it, or draw another.']],
+  topic: ['Type something you like', 'Tell it what you are curious about and it finds matching sites, then more connected to those.', ['Type a subject, such as old maps.', 'Look through the closest matches.', 'Click one to read about it.']],
+  gems: ['The best of the hard to find', 'The sites that score highest for being both little known and interesting.', ['Click any card to read about it.', 'Use the ribbon in its corner to bookmark it.']],
+  holes: ['Follow one site to the next', 'Start at one website and keep stepping to the ones connected with it. Your path is drawn as you go.', ['Choose a starting point below.', 'Click any site on the drawing to go further.', 'Save the trail if you like where it went.']],
+  dig: ['', 'This drawing is your trail. Each box is a website, and lines join sites that have something in common.', ['Click a box to see its connections.', 'Read about it in the panel beside the drawing.', 'Press Save rabbit hole to keep the trail.']],
+  bookmarks: ['Everything you saved', 'Every site you bookmarked, with your notes.', ['Bookmark with the ribbon on any card.', 'Search here by name or by words in your notes.']],
+  guide: ['Every feature, explained', '', []],
+  modes: ['Eight themed ways to look', 'Eight themed rooms, such as a museum, a tool shed and a time machine. Each shows a different side of the internet.', ['Pick the theme that sounds most like you.', 'Click any site inside to read about it.']],
+  radar: ['Watch sites appear', 'A screen that turns up a new site every few seconds while you watch.', ['Press Start scan.', 'Click a shape when it lights up.', 'Read about it in the panel beside the radar.']],
+  expeditions: ['Let it search for you', 'You choose a subject. It works through the catalogue, collects matching sites and writes a report.', ['Press New expedition and type a subject.', 'Watch it work, or go and do something else.', 'Read the report when it is complete.']],
+  explorers: ['Six search personalities', 'Six characters who search in different ways. Send two of them after the same subject and they bring back different sites.', ['Choose an explorer under Send one out.', 'Type a subject, or click an example.', 'Press Launch and watch the results arrive.']],
+  curiosity: ['Questions worth chasing', 'It looks at what you found and suggests odd questions to follow up.', ['Press Ask three questions.', 'Launch one you like, or reject it.', 'Launching starts an expedition for you.']],
+  generator: ['Three sites, one question', 'It picks three unrelated sites and finds a question that ties them together.', ['Press Pick three at random.', 'Keep one you like and swap the others.', 'Turn the result into an expedition or a collection.']],
+  link: ['A game: one link at a time', 'From each site you may follow only one link. See how far from the start you end up.', ['Pick a start, or let chance do it.', 'Press Follow this link to move on.', 'Save the journey when you are done.']],
+  connect: ['Why two sites are related', 'Pick any two sites and see what they have in common, and whether that is a fact or a guess.', ['Type a name into First site.', 'Add a second site, or press Random pair.']],
+  forgotten: ['Abandoned and left running', 'Old, paused and abandoned websites, listed by year.', ['Scroll through the years.', 'Click a name to read its story.']],
+  map: ['Every site on one map', 'Each shape is a website and each line is a connection. Sites on similar subjects sit close together.', ['Click a shape to read about it in the panel.', 'Scroll or pinch to zoom, drag to move around.', 'Or type a name in Find a node.']],
+  atlas: ['Only the sites you found', 'The same map, showing only sites you have discovered. It fills in as you explore.', ['Click a shape to read about it.', 'Discover more sites to light up more of the map.']],
+  recent: ['Sites you have looked at', 'Every site you have opened here, newest first.', ['Click one to read about it again.']],
+  visited: ['Sites you have opened', 'Sites you left this page to visit.', ['Click one to read about it again, or open it once more.']],
+  collections: ['Your own lists', 'Lists you make yourself, such as sites for a rainy day.', ['Press New collection and give it a name.', 'Add sites from any site\'s full page.']],
+  timeline: ['A diary of your exploring', 'Everything you did here, in order, so you can pick up where you left off.', ['Find a moment you want to return to.', 'Press Continue from here.']],
+  stats: ['Your exploring in numbers', 'How much of the catalogue you have seen, and which subjects you return to.', ['Explore a little, and the numbers fill in.']],
+  preferences: ['Tell it what you like', 'Choose what you want to see more or less of. The list beside it updates as you change things.', ['Mark categories you like or want hidden.', 'Watch the list change.']],
+  settings: ['How the app behaves', 'Change how things look and move, and back up what you saved.', ['Everything saves by itself.', 'Export a backup before switching browser.']],
+  about: ['What this is', '', []]
+};
+const EXAMPLES = { archaeologist: ['lost websites', 'old computers', 'bulletin boards'], scientist: ['strange experiments', 'visual mathematics', 'artificial life'], collector: ['old maps', 'typewriters', 'field recordings'], hacker: ['tiny programs', 'esoteric languages', 'operating systems'], artist: ['generative art', 'typography', 'net art'], wanderer: ['shortwave radio', 'underground places', 'puzzles'] };
+/* Scores in words. */
+const SCORE = {
+  obscurity: ['How hard it is to stumble across', ['Fairly well known', 'Known to enthusiasts', 'Few people have seen it', 'Very hard to find']],
+  originality: ['How unlike other websites it is', ['Familiar in form', 'Has its own ideas', 'Unlike most sites', 'One of a kind']],
+  interestingness: ['How likely it is to hold your attention', ['For a particular taste', 'Worth a look', 'Easy to get absorbed in', 'Hard to stop reading']],
+  rabbitHolePotential: ['How much more it leads to', ['A quick visit', 'A few paths onward', 'Plenty to follow', 'You could lose an evening']]
+};
+const inWords = (k, v) => SCORE[k][1][v < 55 ? 0 : v < 70 ? 1 : v < 85 ? 2 : 3];
+const GLOSSARY = [['Discovered', 'You have opened its information here at least once.'], ['Visited', 'You went to the actual website.'], ['Rabbit hole', 'A trail from one site to the next, following what connects them.'], ['Verified link', 'One of the two websites really links to the other. We saw it.'], ['Documented', 'The same person or group is behind both.'], ['Suggested', 'They seem related. That is a guess, not a fact.'], ['The ring drawings', 'Each site gets its own. More rings: harder to find. More bent: more original. A pink centre: you have discovered it.']];
 const DEPTHS = [[1, 'Surface: direct matches only'], [2, 'Burrow: follow one connection'], [3, 'Deep: follow two connections']];
 const STATUS = { ready: 'Not started', running: 'Running', paused: 'Paused', stopped: 'Stopped', complete: 'Complete' };
 const ui = { sort: 'suggested', cat: '', tags: [], moreTags: false, shown: 24, seed: 1, random: null, topic: null, lib: { q: '', cat: '' } };
 const head = (title, text, right) => html`<div class="head"><div><h1>${title}</h1>${text && html`<p>${text}</p>`}</div>${right}</div>`;
 
+const steps = l => l.length > 0 && html`<ol class="steps">${l.map(t => html`<li>${t}</li>`)}</ol>`;
 const Views = {
+  /* The note at the top of a page until it is dismissed. */
+  tip(page) { const g = GUIDE[page]; return html`<section class="tip" aria-label="How this page works"><div><h2>What is this?</h2><p>${g[1]}</p></div>${steps(g[2])}<button class="btn sm" data-act="gotIt" data-id="${page}">Got it</button></section>`; },
+  welcome() {
+    return html`<section class="welcome" aria-label="Welcome"><h1>The internet is stranger than you have been shown.</h1><p class="lede">This is a collection of ${DISCOVERIES.length} real, unusual websites most people never find. Where would you like to start?</p><div class="ways">
+      <div><h2>Surprise me</h2><p>Get one website, picked by chance.</p><button class="btn hot" data-act="random">Show me something</button></div>
+      <form data-submit="topic"><h2>I like something</h2><p>Type a subject and see what is out there.</p><div class="row"><label class="sr" for="wq">Subject</label><input type="text" id="wq" name="q" placeholder="maps, radio, puzzles" maxlength="120" required autocomplete="off"><button class="btn">Find it</button></div></form>
+      <div><h2>Just looking</h2><p>Browse today's five sites. Click any to read about it.</p><button class="btn" data-act="welcomed">Look around</button></div></div></section>`;
+  },
+  guide() {
+    return html`${head('What can I do here?', 'Every part of RABBIT HOLE in plain words. If you are new, the first group is all you need.')}${NAV.slice(0, 4).map(([t, l]) => html`<section class="guide"><h2>${t}</h2><ul>${l.filter(([r]) => r !== 'guide').map(([r, n]) => html`<li><a href="#/${r}"><b>${n}</b><span>${GUIDE[r][1]}</span></a></li>`)}</ul></section>`)}<section class="guide"><h2>Words used here</h2>${Views.glossary()}</section><p class="row" style="margin-top:34px"><button class="btn" data-act="showTips">Show the introduction and page notes again</button></p>`;
+  },
+  glossary: () => html`<dl class="gloss">${[...Catalog.scoreKeys.map(([k, l]) => [l, SCORE[k][0] + ', from 0 to 100. An estimate.']), ...GLOSSARY].map(([t, d]) => html`<div><dt>${t}</dt><dd>${d}</dd></div>`)}</dl>`,
+  /* The panel that opens beside the page when a site is clicked. */
+  examples: who => html`<p class="row examples"><span class="mid">Or try one of these:</span>${EXAMPLES[who].map(t => html`<button class="tag" data-act="sendTo" data-id="${who}" data-v="${t}">${t}</button>`)}</p>`,
+  peek(d, back) {
+    const s = store.data;
+    return html`<div class="peekbar">${back ? html`<button class="btn sm" data-act="peekBack">Back to ${back.name.length > 22 ? back.name.slice(0, 21) + '…' : back.name}</button>` : html`<span class="mono dim">${d.category}</span>`}<button class="btn sm" data-act="peekClose">Close</button></div>
+    <div class="peekhead">${Signature.draw(d)}<div><h2 id="peekt" tabindex="-1">${d.name}</h2><span class="mono dim">${hostOf(d.url)}</span></div></div>
+    <p class="big">${d.description}</p><div class="row">${outLink(d)}${bookmarkBtn(d)}</div>
+    <h3>Why it is worth a look</h3><p>${d.whyInteresting}</p>
+    <h3>What to expect</h3><ul class="expect">${Catalog.scoreKeys.map(([k, l]) => html`<li title="${SCORE[k][0]}"><b>${inWords(k, d[k])}</b><i><u style="width:${d[k]}%"></u></i><span>${l} ${d[k]}</span></li>`)}</ul><p class="dim small">${d.verified ? 'Our estimates' : 'Your own estimates'}, out of 100.</p>
+    <h3>If you like this</h3><ul class="conn">${Catalog.near(d.id).slice(0, 4).map(r => html`<li><a href="#/site/${r.id}">${r.name}<small>${r.description}</small></a></li>`)}</ul>
+    <div class="peekmore"><a class="btn" href="#/dig/${d.id}">Follow the rabbit hole</a><p class="dim small">Draws a trail from this site to the ones connected with it.</p><a class="btn" href="#/site/${d.id}" data-full>Full page</a><p class="dim small">Ratings, notes, collections and links leading out.</p></div>`;
+  },
   /* Discover */
   daily() {
-    const [lead, ...four] = Catalog.today();
-    return html`${head(new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' }), "Today's five. The date picks them, so everyone who opens this page today sees the same ones.", html`<a class="btn" href="#/read/today">Read as one page</a>`)}
+    const [lead, ...four] = Catalog.today(), fresh = !store.data.settings.welcomed && (ui.intro || !Object.keys(store.data.found).length);
+    return html`${fresh && Views.welcome()}${head(new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' }), "Today's five. The date picks them, so everyone who opens this page today sees the same ones.", html`<a class="btn" href="#/read/today">Read as one page</a>`)}
     <section class="lead" aria-label="Lead discovery">${Signature.draw(lead)}<div><h2><a href="#/site/${lead.id}">${lead.name}</a></h2><p class="d">${lead.description}</p><p class="why">${lead.whyInteresting}</p><div class="row">${outLink(lead)}<a class="btn" href="#/dig/${lead.id}">Follow the rabbit hole</a>${bookmarkBtn(lead)}</div></div></section>
     <div class="four">${four.map(d => html`<a href="#/site/${d.id}">${Signature.draw(d)}<div><b>${d.name}</b><span>${d.description}</span></div></a>`)}</div>
     ${Views.briefing([lead, ...four])}
@@ -4446,7 +4544,7 @@ const Views = {
   },
   digInspector() {
     const d = Catalog.get(store.data.draft.sel), kids = Burrow.branch(d.id).length - 1;
-    return html`<h2>${d.name}</h2><span class="mono dim">${hostOf(d.url)}</span><p style="color:var(--ink)">${d.description}</p><p>${d.whyInteresting}</p><div class="row">${outLink(d, 'Open website', 'btn hot sm')}<a class="btn sm" href="#/site/${d.id}">Full file</a><button class="btn sm" data-act="bookmark" data-id="${d.id}" aria-pressed="${String(!!store.data.bookmarks[d.id])}">${store.data.bookmarks[d.id] ? 'Bookmarked' : 'Bookmark'}</button>${kids > 0 && html`<button class="btn sm" data-act="collapse" data-id="${d.id}">Fill in this branch</button>`}</div>
+    return html`<h2>${d.name}</h2><span class="mono dim">${hostOf(d.url)}</span><p style="color:var(--ink)">${d.description}</p><p>${d.whyInteresting}</p><div class="row">${outLink(d, 'Open website', 'btn hot sm')}<a class="btn sm" href="#/site/${d.id}" data-full>Full page</a><button class="btn sm" data-act="bookmark" data-id="${d.id}" aria-pressed="${String(!!store.data.bookmarks[d.id])}">${store.data.bookmarks[d.id] ? 'Bookmarked' : 'Bookmark'}</button>${kids > 0 && html`<button class="btn sm" data-act="collapse" data-id="${d.id}">Fill in this branch</button>`}</div>
     <h3>Connections</h3><ul class="conn">${Catalog.near(d.id).map(r => { const inT = Burrow.has(r.id); return html`<li><button data-act="${inT ? 'digSelect' : 'digAdd'}" data-id="${r.id}">${r.name}<small>${relTag(Relations.status(d.id, r.id))} ${inT ? 'On the map' : 'Unexplored'}. ${Catalog.relation(d, r)}</small></button></li>`; })}</ul>`;
   },
   expeditions(id) {
@@ -4531,6 +4629,7 @@ const Views = {
     ${row('Visited automatically', 'Record a site as visited when you open it from here.', tick('openVisited', 'Record visits'))}
     ${row('Card detail', 'Compact cards hide the explanation, tags and connections.', sel('density', [['full', 'Full'], ['compact', 'Compact']], 'Card detail'))}
     ${row('Motion', 'Follow your system setting, or switch all animation off.', sel('motion', [['auto', 'Follow system'], ['off', 'Off']], 'Motion'))}
+    ${row('Information panel', 'Clicking a site shows its information beside the page. When off, it opens the full page instead.', tick('peek', 'Use the panel'))}
     ${row('Single-key shortcuts', 'Turn off if they get in the way of other software. Command or Ctrl K still opens search.', tick('keys', 'Enabled'))}
     ${row('Engine', 'The demonstration engine works inside this page. Your own server can do real research with an AI provider. It must hold the API key; never put a key in this address.', html`<div style="display:grid;gap:8px"><select data-change="engine" id="s-engine" aria-label="Engine">${options([['demo', 'Demonstration engine'], ['remote', 'My own server']], s.engine)}</select>${s.engine === 'remote' && html`<input type="text" data-change="endpoint" id="s-endpoint" value="${s.endpoint}" placeholder="https://example.org/engine" aria-label="Server address" inputmode="url"><button class="btn sm" data-act="testEngine">Test connection</button>`}</div>`)}
     ${row('Your websites', `${plural(store.data.sites.length, 'website')} added by you or by your server.`, html`<div class="row"><a class="btn sm" href="#/add">Add a website</a></div>${store.data.sites.length > 0 && html`<div class="tags" style="margin-top:8px">${store.data.sites.slice(-12).map(x => html`<a class="tag" href="#/add/${x.id}">${x.name}</a>`)}</div>`}`)}
@@ -4613,7 +4712,7 @@ Object.assign(Views, {
   blips() { const l = Radar.contacts.filter(c => Catalog.get(c.id) && (!Radar.cat || Catalog.get(c.id).category === Radar.cat)).slice().reverse(); return l.length ? html`${l.map(c => { const d = Catalog.get(c.id); return html`<li><button data-act="blip" data-id="${d.id}" ${press(Radar.sel === d.id)}>${Marker.svg(d.category)}${d.name}<small>${d.category}, ${new Date(c.t).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit', second: '2-digit' })}</small></button></li>`; })}` : html`<li class="dim" style="padding:10px 0">${Radar.contacts.length ? 'No contacts in this category yet.' : 'No contacts yet.'}</li>`; },
   blip() {
     const d = Radar.sel && Catalog.get(Radar.sel); if (!d) return html`<h2>${Radar.on ? 'Listening' : 'Quiet'}</h2><p>${Radar.on ? 'Contacts appear as the sweep passes them. Pick one to see what it is.' : 'Start the scan, then pick a contact.'}</p>`;
-    return html`<h2>${d.name}</h2><span class="mono dim">${d.category}</span><p style="color:var(--ink)">${d.description}</p>${mini(d)}<div class="row">${outLink(d, 'Open website', 'btn hot sm')}<a class="btn sm" href="#/site/${d.id}">Full file</a><button class="btn sm" data-act="investigate" data-id="${d.id}">Investigate</button>${bookmarkBtn(d)}</div>`;
+    return html`<h2>${d.name}</h2><span class="mono dim">${d.category}</span><p style="color:var(--ink)">${d.description}</p>${mini(d)}<div class="row">${outLink(d, 'Open website', 'btn hot sm')}<a class="btn sm" href="#/site/${d.id}" data-full>Full page</a><button class="btn sm" data-act="investigate" data-id="${d.id}">Investigate</button>${bookmarkBtn(d)}</div>`;
   },
 
   /* Modes */
@@ -4656,10 +4755,10 @@ Object.assign(Views, {
   /* Explorers */
   explorers(id) {
     const s = store.data;
-    if (!id) return html`${head('Explorers', 'Six temperaments. Each prefers different sites, asks different questions and keeps different things, so the same subject sent to two of them comes back changed.')}<div class="crew">${EXPLORERS.map(e => { const t = Explorers.stats(e.id); return html`<a href="#/explorers/${e.id}" style="--tint:${e.tint}">${Glyph.draw(e.id)}<div><h2>${e.name}</h2><p>${e.line}</p><span class="mono dim">${t.live ? 'In the field now' : t.all.length ? `${plural(t.all.length, 'expedition')}, ${t.kept} kept` : 'Has not been sent anywhere yet'}</span></div></a>`; })}</div><p style="margin-top:26px"><span class="demo">Explorers are sets of preferences that steer the demonstration engine. They are not AI agents.</span></p>`;
+    if (!id) return html`${head('Explorers', 'Six temperaments. Each prefers different sites, asks different questions and keeps different things, so the same subject sent to two of them comes back changed.')}<section class="send"><h2>Send one out</h2><p class="mid">Choose who goes and what to look for. They start right away and bring back sites and a report.</p><form class="ask" data-submit="send"><label class="sr" for="sw">Explorer</label><select id="sw" name="who">${options(EXPLORERS.map(e => [e.id, e.name]), 'archaeologist')}</select><label class="sr" for="sq">Subject</label><input id="sq" name="q" type="text" maxlength="160" required placeholder="Old maps, radio, puzzles" autocomplete="off"><button class="btn hot">Launch</button></form>${Views.examples('archaeologist')}</section><h2 style="margin:0 0 14px">Or meet them first</h2><div class="crew">${EXPLORERS.map(e => { const t = Explorers.stats(e.id); return html`<a href="#/explorers/${e.id}" style="--tint:${e.tint}">${Glyph.draw(e.id)}<div><h2>${e.name}</h2><p>${e.line}</p><span class="mono dim">${t.live ? 'In the field now' : t.all.length ? `${plural(t.all.length, 'expedition')}, ${t.kept} kept` : 'Has not been sent anywhere yet'}</span></div></a>`; })}</div><p style="margin-top:26px"><span class="demo">Explorers are sets of preferences that steer the demonstration engine. They are not AI agents.</span></p>`;
     const e = EXPLORERS.find(x => x.id === id); if (!e) return Views.missing(); const t = Explorers.stats(id), hist = [...t.all].reverse(), fav = Explorers.favourites(id);
     return html`<div class="agent" style="--tint:${e.tint}"><header>${Glyph.draw(id)}<div><a class="link mono" href="#/explorers">All explorers</a><h1>${e.name}</h1><p class="lede">${e.line}</p><p class="mid">${e.bio}</p></div></header>
-    <form class="ask" data-submit="send"><input type="hidden" name="who" value="${id}"><label class="sr" for="aq">Subject</label><input id="aq" name="q" type="text" maxlength="160" required placeholder="Send ${e.name} to look into…" autocomplete="off"><button class="btn hot">Launch</button></form>
+    <form class="ask" data-submit="send"><input type="hidden" name="who" value="${id}"><label class="sr" for="aq">Subject</label><input id="aq" name="q" type="text" maxlength="160" required placeholder="Send ${e.name} to look into…" autocomplete="off"><button class="btn hot">Launch</button></form>${Views.examples(id)}
     <div class="field"><div><h2>How it chooses</h2><p class="mid" style="margin:6px 0 14px">${e.method}</p><div class="tags">${[...e.cats, ...e.tags.slice(0, 10)].map(x => Catalog.categories.includes(x) ? html`<span class="tag">${x}</span>` : tagLink(x))}${!e.tags.length && html`<span class="tag">anything at all</span>`}</div>
       <h2 style="margin:38px 0 10px">${e.tags.length ? 'Would start here' : 'Feels drawn today to'}</h2><ul class="list">${fav.map(d => item(d, null, markBtn(d)))}</ul></div>
     <div><h2 style="margin-bottom:10px">Record</h2><dl class="facts" style="margin:0 0 26px">${[['Expeditions', t.all.length], ['Completed', t.done], ['Sites examined', t.checked], ['Discoveries kept', t.kept], ['Questions asked', t.questions.length], ['Status', t.live ? 'In the field' : 'At rest']].map(([a, b]) => html`<div><dt>${a}</dt><dd>${b}</dd></div>`)}</dl>${t.cats.length > 0 && html`<h3 style="margin-bottom:8px">Brings back mostly</h3>${bars(t.cats.slice(0, 5).map(([c, n]) => [c, n]), t.cats[0][1])}`}
@@ -4723,7 +4822,7 @@ Object.assign(Views, {
     const tag = v => v === 'suggested' ? relTag('suggested') : relTag('verified'), btn = x => ({ hyperlink: 'Link on this page', backlink: 'Links to this page', door: 'Link out of the catalogue', suggested: 'Neighbour' }[x.via]);
     return html`${head('One-link challenge', `${plural(j.at, 'link')} from ${j.steps[0].name}.`, html`<div class="row"><button class="btn" data-act="journeySave">Save journey</button><button class="btn" data-act="journeyExport">Export</button><button class="btn" data-act="journeyEnd">New start</button></div>`)}
     <div class="walk"><ol class="path" aria-label="Path so far">${j.steps.map((s, i) => html`<li class="${i === j.at ? 'now' : i > j.at ? 'gone' : ''}"><button data-act="journeyTo" data-v="${i}" ${flag('aria-current="step"', i === j.at)}>${s.name}</button>${i > 0 && html`<span>${tag(s.via)} ${s.why}</span>`}</li>`)}</ol>
-    <div><div class="stand">${d ? Signature.draw(d) : ''}<h2>${at.name}</h2><p>${d ? d.description : `Outside the catalogue at ${hostOf(at.url)}. Nobody has reviewed it here, so open it and see for yourself.`}</p><div class="row">${d ? html`${outLink(d, 'Open website', 'btn')}${bookmarkBtn(d)}<a class="btn" href="#/site/${d.id}">Full file</a>` : html`<a class="btn hot" href="${at.url}" target="_blank" rel="noopener noreferrer">Open website</a><button class="btn" data-act="adopt" data-id="${at.url}">Add to my catalogue</button>`}<button class="btn" data-act="journeyTo" data-v="${j.at - 1}" ${flag('disabled', !j.at)}>Go back</button></div></div>
+    <div><div class="stand">${d ? Signature.draw(d) : ''}<h2>${at.name}</h2><p>${d ? d.description : `Outside the catalogue at ${hostOf(at.url)}. Nobody has reviewed it here, so open it and see for yourself.`}</p><div class="row">${d ? html`${outLink(d, 'Open website', 'btn')}${bookmarkBtn(d)}<a class="btn" href="#/site/${d.id}" data-full>Full page</a>` : html`<a class="btn hot" href="${at.url}" target="_blank" rel="noopener noreferrer">Open website</a><button class="btn" data-act="adopt" data-id="${at.url}">Add to my catalogue</button>`}<button class="btn" data-act="journeyTo" data-v="${j.at - 1}" ${flag('disabled', !j.at)}>Go back</button></div></div>
     ${first ? html`<div class="onelink"><span class="mono dim">${btn(first)}</span><h3>${first.name}</h3><p>${first.why}</p><div class="row"><button class="btn hot" data-act="follow" data-v="${o.indexOf(first)}">Follow this link</button>${o.length > 1 && html`<button class="btn" data-act="linkOther">Suggest another</button>`}${tag(first.via)}</div></div>${others.length > 0 && html`<details><summary>${plural(others.length, 'other way', 'other ways')} out</summary><ul class="conn">${others.map(x => html`<li><button data-act="follow" data-v="${o.indexOf(x)}">${x.name}<small>${btn(x)}. ${x.why}</small></button></li>`)}</ul></details>`}` : html`<p class="mid" style="margin-top:24px">${d ? 'Every way out of here is already on your path. Go back and choose differently.' : 'The trail leaves the catalogue here. Add the site to your catalogue to give it connections, or go back.'}</p>`}</div></div>${list}`;
   },
   linkOptions(j) {
@@ -4757,7 +4856,7 @@ Object.assign(Views, {
     const S = Galaxy; if (!S.sel) return html`<h2>Nothing selected</h2><p>Select any point to see what it is and where it leads. Scroll or pinch to zoom.</p><p>Trace a route between two unrelated sites to see how few steps separate them.</p>`;
     const d = Catalog.get(S.sel), f = store.data.found[d.id];
     return html`${S.route && html`<h3 style="margin-top:0">${plural(S.route.length - 1, 'step')} apart</h3><ol class="conn" style="margin-bottom:16px">${S.route.map(id => html`<li><button data-act="mapPick" data-id="${id}">${Catalog.get(id).name}</button></li>`)}</ol><button class="btn sm" data-act="routeHole" style="margin-bottom:22px">Open as rabbit hole</button>`}
-    <h2>${d.name}</h2><span class="mono dim">${d.category}</span><p style="color:var(--ink)">${d.description}</p><dl class="facts" style="margin:12px 0"><div><dt>Interestingness</dt><dd>${d.interestingness}</dd></div><div><dt>Obscurity</dt><dd>${d.obscurity}</dd></div><div><dt>Connections</dt><dd>${Catalog.links.get(d.id).size}</dd></div><div><dt>Discovered</dt><dd>${f ? fmtDate(f) : 'Not yet'}</dd></div></dl><div class="row"><a class="btn hot sm" href="#/site/${d.id}">Open file</a><a class="btn sm" href="#/dig/${d.id}">Dig here</a><button class="btn sm" data-act="trace" ${press(S.from === d.id)}>${S.from === d.id ? 'Now pick a second site' : 'Trace a route'}</button></div>
+    <h2>${d.name}</h2><span class="mono dim">${d.category}</span><p style="color:var(--ink)">${d.description}</p><dl class="facts" style="margin:12px 0"><div><dt>Interestingness</dt><dd>${d.interestingness}</dd></div><div><dt>Obscurity</dt><dd>${d.obscurity}</dd></div><div><dt>Connections</dt><dd>${Catalog.links.get(d.id).size}</dd></div><div><dt>Discovered</dt><dd>${f ? fmtDate(f) : 'Not yet'}</dd></div></dl><div class="row"><a class="btn hot sm" href="#/site/${d.id}" data-full>Full page</a><a class="btn sm" href="#/dig/${d.id}">Dig here</a><button class="btn sm" data-act="trace" ${press(S.from === d.id)}>${S.from === d.id ? 'Now pick a second site' : 'Trace a route'}</button></div>
     <h3>Connections</h3><ul class="conn">${Catalog.near(d.id).filter(r => !S.atlas || store.data.found[r.id]).map(r => { const w = Relations.why(d, r); return html`<li><button data-act="mapPick" data-id="${r.id}">${r.name}<small>${relTag(w.status)} ${w.text}</small></button></li>`; })}</ul>`;
   },
 
@@ -4817,7 +4916,7 @@ const Actions = {
   search() { Palette.open(); }, hit(el) { if (el.dataset.i) Palette.choose(+el.dataset.i); },
   toggleNav() { if (innerWidth <= 820) { const o = $('#shell').classList.toggle('nav-open'); $('#navbtn').setAttribute('aria-expanded', o); if (o) $('#brand').focus(); } else { store.data.settings.sidebar = !store.data.settings.sidebar; store.save(); } },
   closeNav() { $('#shell').classList.remove('nav-open'); },
-  help() { const m = $('#modal'); if (m.open) return; m.setAttribute('aria-labelledby', 'mt'); m.innerHTML = html`<form method="dialog"><h2 id="mt">Keyboard shortcuts</h2>${Views.keys()}<div class="row"><button class="btn">Close</button></div></form>`; m.showModal(); },
+  help() { const m = $('#modal'); if (m.open) return; m.setAttribute('aria-labelledby', 'mt'); const page = App.route.split('/')[0], g = GUIDE[page]; m.innerHTML = html`<form method="dialog"><h2 id="mt">Help</h2>${g?.[1] && html`<h3>This page</h3><p class="mid">${g[1]}</p>${steps(g[2])}`}<p><a class="link" href="#/guide">See everything you can do here</a></p><details><summary>What the words mean</summary>${Views.glossary()}</details><details><summary>Keyboard shortcuts</summary>${Views.keys()}</details><div class="row"><button class="btn">Close</button></div></form>`; m.showModal(); },
   random() { if (App.route === 'random') return Actions.draw(); ui.random = null; App.go('random'); Actions.draw(); },
   async draw() {
     if (ui.random?.falling) return; const token = ui.random = { falling: true };
@@ -4887,7 +4986,12 @@ const Actions = {
   /* system */
   catPref(el) { const c = store.data.prefs.cats, v = +el.dataset.v; if (v === 1) delete c[el.dataset.id]; else c[el.dataset.id] = v; store.save(); App.refresh(); },
   favTag(el) { const p = store.data.prefs, t = el.dataset.id; p.tags = p.tags.includes(t) ? p.tags.filter(x => x !== t) : [...p.tags, t]; store.save(); App.refresh(); },
-  fold(el) { const l = store.data.settings.closed, t = el.dataset.id; store.data.settings.closed = l.includes(t) ? l.filter(x => x !== t) : [...l, t]; store.save(); },
+  fold(el) { const s = store.data.settings, t = el.dataset.id; if (el.getAttribute('aria-expanded') === 'true') { s.open = s.open.filter(x => x !== t); if (ui.group === t) ui.group = ''; } else s.open = [...s.open, t]; store.save(); App.chrome(); },
+  sendTo(el) { const e = Expeditions.create({ subject: el.dataset.v, explorer: el.dataset.id }); App.go('expeditions/' + e.id); Expeditions.start(e); },
+  /* help and the information panel */
+  gotIt(el) { store.data.settings.helped.push(el.dataset.id); store.save(); el.closest('.tip').remove(); $('#main').focus({ preventScroll: true }); Toast.show('Press Help at the top to read it again.'); },
+  welcomed() { store.data.settings.welcomed = true; store.save(); App.refresh(); scrollTo(0, 0); }, showTips() { Object.assign(store.data.settings, { helped: [], welcomed: false }); store.save(); ui.intro = true; App.go('daily'); },
+  peekClose() { Peek.close(true); }, peekBack() { Peek.back(); },
   block(el) { const p = store.data.prefs, t = el.dataset.id; undoable(p.blocked.includes(t) ? `Showing ${t} again` : `Hiding ${t}`, () => { p.blocked = p.blocked.includes(t) ? p.blocked.filter(x => x !== t) : [...p.blocked, t]; }); },
   resetTaste() { undoable('Learned interests forgotten', () => { store.data.prefs.since = Date.now(); store.data.skipped = {}; }); },
   rate(el) { const { id } = el.dataset, v = +el.dataset.v, k = store.data.ratings, was = k[id]; if (was?.n === v) { was.n = 0; if (!was.mood) delete k[id]; } else { k[id] = { mood: '', ...was, n: v, ts: Date.now() }; Trail.add('rate', id, `${v} of 5`); } store.save(); App.refresh(); },
@@ -5001,6 +5105,7 @@ const App = {
     const r = location.hash.replace(/^#\/?/, '') || 'daily', back = this.popping; this.popping = false; this.route = r;
     $('#shell').classList.remove('nav-open'); $('#navbtn').setAttribute('aria-expanded', innerWidth > 820 && store.data.settings.sidebar);
     const [page, arg] = r.split('/'); if (page !== 'read') this.before = r; Radar.leave();
+    Peek.close(); if ($('#modal').open) $('#modal').close(''); ui.group = NAV.find(g => g[1].some(x => x[0] === ({ dig: 'holes' }[page] || page)))?.[0] || '';
     if (page === 'link' && Catalog.get(arg)) { history.replaceState(null, '', '#/link'); this.route = 'link'; Actions.journeyStart({ dataset: { id: arg } }); scrollTo(0, 0); return; }
     if (page === 'dig' && arg) { if (Catalog.get(arg)) { Burrow.begin(arg).then(() => { if (this.route === r) { history.replaceState(null, '', '#/dig'); this.route = 'dig'; this.render(); } }); return; } }
     if (page === 'random' && ui.random && !ui.random.falling && !back) ui.random = null;
@@ -5011,7 +5116,7 @@ const App = {
   body() {
     const i = this.route.indexOf('/'), page = i < 0 ? this.route : this.route.slice(0, i); let arg = i < 0 ? '' : this.route.slice(i + 1);
     try { arg = decodeURIComponent(arg); } catch { return Views.missing(); }
-    const pages = ['daily', 'random', 'gems', 'recent', 'topic', 'holes', 'dig', 'expeditions', 'map', 'bookmarks', 'visited', 'collections', 'settings', 'preferences', 'about', 'site', 'radar', 'modes', 'forgotten', 'explorers', 'curiosity', 'connect', 'generator', 'link', 'timeline', 'atlas', 'stats', 'read', 'add'];
+    const pages = ['daily', 'random', 'gems', 'recent', 'topic', 'holes', 'dig', 'expeditions', 'map', 'bookmarks', 'visited', 'collections', 'settings', 'preferences', 'about', 'site', 'radar', 'modes', 'forgotten', 'explorers', 'curiosity', 'connect', 'generator', 'link', 'timeline', 'atlas', 'stats', 'read', 'add', 'guide'];
     if (!pages.includes(page) || (['dig', 'link', 'radar', 'atlas'].includes(page) && arg)) return Views.missing();
     return Views[page](arg);
   },
@@ -5021,12 +5126,14 @@ const App = {
     catch (err) { console.error(err); main.innerHTML = html`${head('Something collapsed')}<div class="err"><p>This page could not be drawn: ${err.message}</p><p style="margin-top:12px"><a class="btn" href="#/settings">Open settings to export your data</a></p></div>`; }
     main.classList.toggle('enter', false); if (!quiet) { void main.offsetWidth; main.classList.add('enter'); }
     const page = this.route.split('/')[0];
+    if (GUIDE[page]?.[2].length && !store.data.settings.helped.includes(page) && !$('.welcome', main) && !(this.route.includes('/') && page !== 'modes' && page !== 'dig')) $('.head,.modehead', main)?.insertAdjacentHTML('afterend', Views.tip(page));
     $('#shell').classList.toggle('bare', page === 'read'); if (page === 'map' || page === 'atlas') Galaxy.bind(); if (page === 'radar') Radar.bind(); if (page === 'preferences') Views.preview(); if (page === 'dig') this.panes(quiet);
     if (page === 'expeditions') { const id = this.route.split('/')[1], e = id && Expeditions.get(id); if (e) { Views.expeditionLive(e); const l = $('#exp-log'); l.scrollTop = l.scrollHeight; } }
     const h = $('h1', main)?.textContent; document.title = h && page !== 'daily' ? `${h} · RABBIT HOLE` : 'RABBIT HOLE'; this.chrome();
   },
   /* Redraw in place: keeps scroll position, focus and caret. */
   refresh() {
+    Peek.draw();
     const a = document.activeElement, y = scrollY, main = $('#main'), pane = $('#pane'), keep = pane && [pane.scrollLeft, pane.scrollTop], insp = $('.insp')?.scrollTop;
     let sel = null, caret = null, nth = 0;
     if (a && main.contains(a)) { sel = a.id ? '#' + CSS.escape(a.id) : a.dataset.act ? `[data-act="${a.dataset.act}"]` + ['id', 'c', 'v'].filter(k => a.dataset[k]).map(k => `[data-${k}="${CSS.escape(a.dataset[k])}"]`).join('') : null; if (sel) nth = $$(sel, main).indexOf(a); if (/^(text|search|textarea)$/.test(a.type)) caret = [a.selectionStart, a.selectionEnd]; }
@@ -5056,7 +5163,7 @@ const App = {
   /* Everything outside <main>. */
   chrome() {
     const s = store.data, count = { bookmarks: Object.keys(s.bookmarks).length, visited: Object.keys(s.visited).length, collections: s.collections.length, recent: Object.keys(s.found).length, holes: s.holes.length, expeditions: s.expeditions.length, curiosity: s.questions.filter(q => q.status === 'new').length }, page = this.route.split('/')[0], cur = { site: '', dig: 'holes' }[page] ?? page;
-    const nav = NAV.map(([t, l]) => { const shut = s.settings.closed.includes(t); return html`<h2><button data-act="fold" data-id="${t}" aria-expanded="${String(!shut)}">${t}</button></h2>${!shut && html`<ul>${l.map(([r, n]) => html`<li><a href="#/${r}" ${new Safe(r === cur ? 'aria-current="page"' : '')}>${n}${count[r] > 0 && html`<span>${count[r]}</span>`}</a></li>`)}</ul>`}`; }).join('');
+    const nav = NAV.map(([t, l]) => { const shut = !s.settings.open.includes(t) && ui.group !== t; return html`<h2><button data-act="fold" data-id="${t}" aria-expanded="${String(!shut)}">${t}</button></h2>${!shut && html`<ul>${l.map(([r, n]) => html`<li><a href="#/${r}" ${new Safe(r === cur ? 'aria-current="page"' : '')}><div>${n}<small>${GUIDE[r][0]}</small></div>${count[r] > 0 && html`<span>${count[r]}</span>`}</a></li>`)}</ul>`}`; }).join('');
     if (nav !== this.navNow) { const f = document.activeElement?.closest('#nav a')?.getAttribute('href'), fb = document.activeElement?.closest('#nav button')?.dataset.id; $('#nav').innerHTML = this.navNow = nav; if (f) $(`#nav a[href="${f}"]`)?.focus({ preventScroll: true }); if (fb) $(`#nav button[data-id="${fb}"]`)?.focus({ preventScroll: true }); }
     $('#gauge').innerHTML = html`${count.recent} of ${Catalog.all.length} found<i><b style="width:${count.recent / Catalog.all.length * 100}%"></b></i>`;
     $('#shell').classList.toggle('folded', !s.settings.sidebar); document.documentElement.classList.toggle('still', this.still());
@@ -5066,7 +5173,7 @@ const App = {
     addEventListener('hashchange', () => { if ((location.hash.replace(/^#\/?/, '') || 'daily') !== this.route) this.navigate(); });
     document.addEventListener('click', e => {
       const link = e.target.closest('a[href^="#/"]');
-      if (link && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) { e.preventDefault(); return this.go(link.getAttribute('href').slice(2)); }
+      if (link && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) { e.preventDefault(); const site = link.getAttribute('href').startsWith('#/site/') && link.getAttribute('href').slice(7); if (site && store.data.settings.peek && !('full' in link.dataset) && Catalog.get(site)) return Peek.open(site, link); return this.go(link.getAttribute('href').slice(2)); }
       const el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
       if (el.dataset.act === 'skip') e.preventDefault(); Actions[el.dataset.act]?.(el);
     });
@@ -5080,7 +5187,7 @@ const App = {
         catch { Toast.show('That file is not a RABBIT HOLE backup. Nothing was changed.'); }
       }
     });
-    document.addEventListener('submit', e => { const k = e.target.dataset.submit; if (k) { e.preventDefault(); Submits[k](e.target, e.submitter); } });
+    document.addEventListener('submit', e => { const k = e.target.dataset.submit; if (k) { e.preventDefault(); Submits[k](e.target, e.submitter); store.flush(); } });
     $('#q').addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); Palette.aim(Palette.at + (e.key === 'ArrowDown' ? 1 : -1)); } if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); Palette.choose(); } });
     for (const d of $$('dialog')) d.addEventListener('click', e => { if (e.target === d) d.close(''); });
     let g = 0;
@@ -5088,10 +5195,11 @@ const App = {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); return Palette.open(); }
       if (e.key === 'Escape' && $('#shell').classList.contains('nav-open')) { this.trap = 0; Actions.closeNav(); $('#navbtn').focus(); }
       if (e.metaKey || e.ctrlKey || e.altKey || e.repeat || !store.data.settings.keys || $('dialog[open]') || e.target.closest('input:not([type=checkbox]):not([type=range]),textarea,select')) return;
+      if (e.key === 'Escape' && Peek.id) return Peek.close(true);
       if (e.key === 'Escape' && this.route.startsWith('read')) return Actions.readExit();
       const jump = { d: 'daily', t: 'topic', h: 'holes', e: 'expeditions', m: 'map', b: 'bookmarks', s: 'settings', a: 'radar', x: 'explorers', c: 'curiosity', l: 'link' }[e.key];
       if (Date.now() - g < 1200 && jump) { g = 0; e.preventDefault(); return this.go(jump); }
-      const id = this.route.startsWith('site/') ? this.route.slice(5) : this.route === 'random' ? ui.random?.id : this.route === 'radar' ? Radar.sel : this.route === 'dig' ? store.data.draft?.sel : null, el = Catalog.get(id) && { dataset: { id } };
+      const id = Peek.id ? Peek.id : this.route.startsWith('site/') ? this.route.slice(5) : this.route === 'random' ? ui.random?.id : this.route === 'radar' ? Radar.sel : this.route === 'dig' ? store.data.draft?.sel : null, el = Catalog.get(id) && { dataset: { id } };
       const run = { '/': () => Palette.open(), r: () => Actions.random(), '[': () => Actions.toggleNav(), '?': () => Actions.help(), g: () => { g = Date.now(); }, b: el && (() => Actions.bookmark(el)), x: el && (() => this.go('dig/' + id)), o: el && (() => { open(Catalog.get(id).url, '_blank', 'noopener,noreferrer'); Actions.visit(el); }) }[e.key];
       if (run) { e.preventDefault(); run(); } else if (el && /^[1-5]$/.test(e.key) && this.route !== 'dig') Actions.rate({ dataset: { id, v: e.key } });
     });
